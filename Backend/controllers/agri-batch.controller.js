@@ -223,10 +223,11 @@ async function transitionBatch(req, res) {
                 await client.query("ROLLBACK");
                 return sendError(res, 400, "Choose an active vehicle and receiving warehouse");
             }
-            const vehicle = await client.query("SELECT id FROM delivery_vehicle WHERE id=$1 AND status='ACTIVE' FOR UPDATE", [vehicleId]);
+            const vehicle = await client.query(`SELECT id FROM delivery_vehicle
+                WHERE id=$1 AND warehouse_id=$2 AND status='ACTIVE' FOR UPDATE`, [vehicleId, warehouseId]);
             if (!vehicle.rowCount) {
                 await client.query("ROLLBACK");
-                return sendError(res, 409, "Selected vehicle is not active");
+                return sendError(res, 409, "Selected vehicle must be active and assigned to the selected warehouse");
             }
             const occupied = await client.query(`SELECT batch_id FROM cold_chain_batch_operations
                 WHERE vehicle_id=$1 AND batch_id<>$2

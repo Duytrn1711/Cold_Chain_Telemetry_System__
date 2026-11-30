@@ -70,7 +70,7 @@ async function loadAgriBatches({ quiet = false } = {}) {
         }
         knownBatchCodes = nextCodes;
         agriBatches = res.data;
-        renderAgriBatches();
+        if (!document.activeElement?.matches?.(".batch-assignment-warehouse, .batch-assignment-vehicle")) renderAgriBatches();
     } catch (error) {
         if (!quiet) body.innerHTML = `<tr><td class="batch-message" colspan="9">${safe(error.message || "Không thể kết nối API")}</td></tr>`;
     } finally {
@@ -80,20 +80,22 @@ async function loadAgriBatches({ quiet = false } = {}) {
 
 function batchAction(batch) {
     if (batch.logistics_status === "PICKUP_REQUESTED") {
-        const vehicles = assignedAssets.vehicles.filter((vehicle) =>
-            vehicle.status === "ACTIVE" && (!vehicle.active_batch_code || vehicle.active_batch_code === batch.external_batch_code));
         const warehouses = assignedAssets.warehouses.filter((warehouse) => warehouse.status === "ACTIVE");
-        if (!vehicles.length) return "<span>Chưa có xe trống đang hoạt động</span>";
         if (!warehouses.length) return "<span>Chưa có kho đang hoạt động</span>";
         const selected = pendingAssignments.get(String(batch.id)) || {};
+        const vehicles = selected.warehouseId
+            ? assignedAssets.vehicles.filter((vehicle) =>
+                String(vehicle.warehouse_id) === String(selected.warehouseId) && vehicle.status === "ACTIVE" &&
+                (!vehicle.active_batch_code || vehicle.active_batch_code === batch.external_batch_code))
+            : [];
         return `<div class="batch-assignment">
-            <select class="batch-assignment-vehicle" data-batch-id="${batch.id}" aria-label="Chọn xe lấy hàng">
-                <option value="">Chọn xe lấy hàng</option>
-                ${vehicles.map((vehicle) => `<option value="${vehicle.id}" ${String(selected.vehicleId) === String(vehicle.id) ? "selected" : ""}>${safe(vehicle.license_plate)} · #${safe(vehicle.id)}</option>`).join("")}
-            </select>
             <select class="batch-assignment-warehouse" data-batch-id="${batch.id}" aria-label="Chọn kho tiếp nhận">
                 <option value="">Chọn kho tiếp nhận</option>
                 ${warehouses.map((warehouse) => `<option value="${warehouse.id}" ${String(selected.warehouseId) === String(warehouse.id) ? "selected" : ""}>${safe(warehouse.warehouse_name)}</option>`).join("")}
+            </select>
+            <select class="batch-assignment-vehicle" data-batch-id="${batch.id}" aria-label="Chọn xe lấy hàng" ${!selected.warehouseId ? "disabled" : ""}>
+                <option value="">${selected.warehouseId ? (vehicles.length ? "Chọn xe của kho này" : "Kho này chưa có xe trống") : "Chọn kho trước"}</option>
+                ${vehicles.map((vehicle) => `<option value="${vehicle.id}" ${String(selected.vehicleId) === String(vehicle.id) ? "selected" : ""}>${safe(vehicle.license_plate)} · #${safe(vehicle.id)}</option>`).join("")}
             </select>
             <button class="batch-action" data-batch-id="${batch.id}" data-action="assign-pickup" ${!selected.vehicleId || !selected.warehouseId ? "disabled" : ""}>Điều xe lấy hàng</button>
         </div>`;
@@ -173,7 +175,7 @@ async function updateAgriBatchStatus(batchId, nextStatus, assignment = {}) {
 document.addEventListener("DOMContentLoaded", async () => {
     try { await loadAssignedAssets(); } catch (error) { console.warn("Asset lists could not be loaded:", error); }
     await loadAgriBatches();
-    window.setInterval(() => loadAgriBatches({ quiet: true }), 1000);
+    window.setInterval(() => loadAgriBatches({ quiet: true }), 5000);
     document.getElementById("batch-status-filter").addEventListener("change", renderAgriBatches);
     document.getElementById("batch-search").addEventListener("input", renderAgriBatches);
     document.getElementById("batch-refresh").addEventListener("click", loadAgriBatches);
@@ -183,8 +185,12 @@ document.addEventListener("DOMContentLoaded", async () => {
         const key = String(select.dataset.batchId);
         const selected = pendingAssignments.get(key) || {};
         if (select.classList.contains("batch-assignment-vehicle")) selected.vehicleId = select.value;
-        else selected.warehouseId = select.value;
+        else {
+            selected.warehouseId = select.value;
+            selected.vehicleId = "";
+        }
         pendingAssignments.set(key, selected);
+        renderAgriBatches();
         const action = document.querySelector(`button[data-batch-id="${CSS.escape(key)}"][data-action="assign-pickup"]`);
         if (action) action.disabled = !selected.vehicleId || !selected.warehouseId;
     });
