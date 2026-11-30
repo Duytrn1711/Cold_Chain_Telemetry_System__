@@ -26,7 +26,7 @@ async function loadVehicles({ quiet = false } = {}) {
             if (countEl) countEl.textContent = allVehicles.length;
 
             updateFleetComplianceGrade();
-            renderVehicleNodes(allVehicles);
+            renderFilteredVehicleNodes();
             updateVehicleFilterCounts();
 
             // Select active or first vehicle by default
@@ -136,6 +136,24 @@ function renderVehicleNodes(list) {
     }).join("");
 }
 
+function renderFilteredVehicleNodes() {
+    const query = (document.getElementById("veh-search-input")?.value || "").trim().toLocaleLowerCase("vi");
+    const activeFilter = document.querySelector(".filter-pills-row .pill-btn.active")?.getAttribute("data-filter") || "ALL";
+    const filtered = allVehicles.filter((vehicle) => {
+        const matchesSearch = !query || [
+            vehicle.license_plate, vehicle.warehouse_name, vehicle.active_batch_code,
+            vehicle.shipment_product_name, vehicle.shipment_destination
+        ].some((value) => String(value || "").toLocaleLowerCase("vi").includes(query));
+        const matchesFilter = activeFilter === "TRANSIT" ? vehicle.shipment_is_moving === true
+            : activeFilter === "IDLE" ? vehicle.shipment_is_moving !== true
+            : activeFilter === "WARNING" ? Boolean(vehicle.shipment_is_moving && vehicle.device_is_online &&
+                vehicle.temperature != null && (Number(vehicle.temperature) < 2 || Number(vehicle.temperature) > 8))
+            : true;
+        return matchesSearch && matchesFilter;
+    });
+    renderVehicleNodes(filtered);
+}
+
 async function selectVehicle(id) {
     const requestId = ++vehicleSelectionRequestId;
     selectedVehicleId = id;
@@ -143,7 +161,7 @@ async function selectVehicle(id) {
     if (!veh) return;
 
     // Highlight node item in list
-    renderVehicleNodes(allVehicles);
+    renderFilteredVehicleNodes();
 
     // Update Header basic info
     const plateEl = document.getElementById("v-detail-plate");
@@ -536,27 +554,13 @@ function initVehicleFilters() {
             pill.classList.add("active");
 
             const filter = pill.getAttribute("data-filter");
-            if (filter === "ALL") {
-                renderVehicleNodes(allVehicles);
-            } else if (filter === "TRANSIT") {
-                renderVehicleNodes(allVehicles.filter(v => v.shipment_is_moving === true));
-            } else if (filter === "IDLE") {
-                renderVehicleNodes(allVehicles.filter(v => v.shipment_is_moving !== true));
-            } else if (filter === "WARNING") {
-                renderVehicleNodes(allVehicles.filter(v => {
-                    if (!v.shipment_is_moving || !v.device_is_online || v.temperature === null || v.temperature === undefined) return false;
-                    const t = parseFloat(v.temperature);
-                    return t < 2.0 || t > 8.0;
-                }));
-            }
+            renderFilteredVehicleNodes();
         });
     });
 
     if (searchInput) {
         searchInput.addEventListener("input", (e) => {
-            const query = e.target.value.trim().toLowerCase();
-            const filtered = allVehicles.filter(v => v.license_plate.toLowerCase().includes(query));
-            renderVehicleNodes(filtered);
+            renderFilteredVehicleNodes();
         });
     }
 }
