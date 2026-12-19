@@ -35,19 +35,19 @@
         <aside class="sidebar"></aside>
         <div class="main-wrapper">
             <header class="top-header">
-                <div class="header-left"><strong>Cold Chain · Theo dõi lô hàng</strong></div>
-                <div class="header-right"><span class="badge badge-neutral">Theo dõi vận chuyển</span></div>
+                <div class="header-left"><strong id="tracking-brand-title">Cold Chain · Theo dõi lô hàng</strong></div>
+                <div class="header-right"><span class="badge badge-neutral" id="tracking-page-badge">Theo dõi vận chuyển</span></div>
             </header>
             <main class="tracking-content">
                 <header class="tracking-header">
-                    <div><h1>Lô hàng đang vận chuyển</h1><p>Tra cứu các lô đang được xử lý cùng trạng thái hiện tại, xe phụ trách và lộ trình.</p></div>
+                    <div><h1 id="tracking-heading">Lô hàng đang vận chuyển</h1><p id="tracking-description">Tra cứu các lô đang được xử lý cùng trạng thái hiện tại, xe phụ trách và lộ trình.</p></div>
                     <button type="button" class="btn btn-secondary" id="tracking-refresh">Làm mới</button>
                 </header>
-                <section class="tracking-summary" aria-live="polite"><span>Đang vận chuyển</span><strong id="tracking-count">—</strong><span id="tracking-updated">Đang tải…</span></section>
+                <section class="tracking-summary" aria-live="polite"><span id="tracking-summary-label">Đang vận chuyển</span><strong id="tracking-count">—</strong><span id="tracking-updated">Đang tải…</span></section>
                 <section class="tracking-tools"><input class="tracking-search" id="tracking-search" type="search" placeholder="Tìm theo mã lô, sản phẩm, biển số xe hoặc lộ trình…" aria-label="Tìm lô hàng"></section>
                 <section class="tracking-card">
                     <table class="tracking-table">
-                        <thead><tr><th>MÃ LÔ / SẢN PHẨM</th><th>SỐ LƯỢNG</th><th>TRẠNG THÁI</th><th>XE</th><th>LỘ TRÌNH</th></tr></thead>
+                        <thead><tr><th id="tracking-col-batch">MÃ LÔ / SẢN PHẨM</th><th id="tracking-col-quantity">SỐ LƯỢNG</th><th id="tracking-col-status">TRẠNG THÁI</th><th id="tracking-col-vehicle">XE</th><th id="tracking-col-route">LỘ TRÌNH</th></tr></thead>
                         <tbody id="tracking-body"><tr><td class="tracking-message" colspan="5">Đang tải lô hàng…</td></tr></tbody>
                     </table>
                 </section>

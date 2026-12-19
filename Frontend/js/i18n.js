@@ -16,7 +16,7 @@
         ["Systems Nominal (2°C – 8°C)", "Hệ thống ổn định (2°C – 8°C)"],
         ["Notifications", "Thông báo"], ["Updated: just now", "Cập nhật: vừa xong"],
         ["Live", "Trực tiếp"], ["Last updated:", "Cập nhật lần cuối:"],
-        ["Cold Storage Warehouses", "Kho lạnh"], ["Monitored cold rooms, vaccine chambers, and environmental depot hubs", "Theo dõi kho lạnh, buồng bảo quản và các điểm trung chuyển"],
+        ["Cold Storage Warehouses", "Kho lạnh"], ["Monitored cold rooms, vaccine chambers, and environmental depot hubs", "Theo dõi kho lạnh, buồng bảo quản vắc-xin và điểm trung chuyển"],
         ["Active Network", "Mạng lưới đang hoạt động"], ["Export Facility Data", "Xuất dữ liệu kho"],
         ["Add New Warehouse", "Thêm kho mới"], ["Add Warehouse", "Thêm kho"],
         ["MONITORED FACILITIES", "CƠ SỞ ĐANG GIÁM SÁT"], ["ACTIVE CHAMBER PROBES", "ĐẦU DÒ ĐANG HOẠT ĐỘNG"],
@@ -25,8 +25,8 @@
         ["STATUS", "TRẠNG THÁI"], ["TELEMETRIES", "DỮ LIỆU GIÁM SÁT"], ["AVG TEMP", "NHIỆT ĐỘ TB"],
         ["ACTION", "THAO TÁC"], ["Details", "Chi tiết"], ["COORDINATES", "TỌA ĐỘ"],
         ["FACILITY MANAGER", "QUẢN LÝ CƠ SỞ"], ["COMMISSIONED", "NGÀY ĐƯA VÀO HOẠT ĐỘNG"],
-        ["COMPLIANCE STD.", "TIÊU CHUẨN TUÂN THỦ"], ["Not recorded", "Chưa có dữ liệu"],
-        ["ACTIVE", "ĐANG HOẠT ĐỘNG"], ["INACTIVE", "NGỪNG HOẠT ĐỘNG"], ["Online", "Trực tuyến"],
+        ["COMPLIANCE STD.", "TIÊU CHUẨN TUÂN THỦ"], ["Not recorded", "Chưa ghi nhận"],
+        ["ACTIVE", "ĐANG HOẠT ĐỘNG"], ["INACTIVE", "ĐÃ TẮT"], ["Online", "Trực tuyến"],
         ["Delivery Vehicles", "Xe vận chuyển"], ["Real-time telemetry tracking and reefer condition monitoring for refrigerated fleet", "Theo dõi dữ liệu trực tiếp và tình trạng làm lạnh của đội xe"],
         ["Fleet Status Filter", "Lọc trạng thái đội xe"], ["Add Vehicle", "Thêm xe"], ["Export Telemetry Log", "Xuất nhật ký dữ liệu"],
         ["Reefer Fleet Live Nodes", "Thiết bị giám sát đội xe lạnh"], ["IN TRANSIT", "ĐANG VẬN CHUYỂN"],
@@ -35,7 +35,7 @@
         ["Assigned depot:", "Kho được phân công:"], ["Database status:", "Trạng thái dữ liệu:"], ["No active Agri shipment", "Không có lô Agri đang vận chuyển"],
         ["CARGO TEMP", "NHIỆT ĐỘ HÀNG"], ["HUMIDITY", "ĐỘ ẨM"], ["IOT NODE", "THIẾT BỊ IoT"], ["BATTERY", "PIN"], ["SPEED", "TỐC ĐỘ"],
         ["Safe Range", "Ngưỡng an toàn"], ["Safe band", "Khoảng an toàn"], ["Safe Range (2°C - 8°C)", "Ngưỡng an toàn (2°C - 8°C)"],
-        ["Not recorded", "Chưa ghi nhận"], ["Recorded humidity", "Độ ẩm đã ghi nhận"], ["Battery telemetry is not stored", "Chưa lưu dữ liệu pin"],
+        ["Recorded humidity", "Độ ẩm đã ghi nhận"], ["Battery telemetry is not stored", "Chưa lưu dữ liệu pin"],
         ["Waiting for battery telemetry", "Đang chờ dữ liệu pin"], ["Sensor has not sent battery level", "Cảm biến chưa gửi mức pin"],
         ["No live battery telemetry", "Chưa có dữ liệu pin trực tiếp"], ["Simulated sensor reading", "Số đo cảm biến mô phỏng"],
         ["Live sensor reading", "Số đo cảm biến trực tiếp"], ["Speed appears during transport", "Tốc độ hiển thị khi xe vận chuyển"],
@@ -66,7 +66,7 @@
         ["SIGNAL & LATENCY", "TÍN HIỆU VÀ ĐỘ TRỄ"], ["TIMESTAMP (UTC+7)", "THỜI GIAN (UTC+7)"], ["ACTIONS", "THAO TÁC"],
         ["Showing measurements persisted in PostgreSQL.", "Đang hiển thị các số đo đã lưu trong PostgreSQL."],
         ["Sub-zero (<2°C)", "Dưới ngưỡng (<2°C)"], ["Safe Band (2-8°C)", "Ngưỡng an toàn (2-8°C)"], ["Excursion (>8°C)", "Vượt ngưỡng (>8°C)"],
-        ["Alerts & Incidents", "Cảnh báo và sự cố"], ["Cold chain temperature excursions, environmental anomalies, and hardware alerts", "Cảnh báo nhiệt độ, bất thường môi trường và sự cố thiết bị chuỗi lạnh"],
+        ["Alerts & Incidents", "Cảnh báo và sự cố"], ["Cold chain temperature excursions, environmental anomalies, and hardware alerts", "Cảnh báo vượt ngưỡng nhiệt độ, bất thường môi trường và sự cố phần cứng trong chuỗi lạnh"],
         ["Active Breach", "Sự cố đang hoạt động"], ["Safe Thresholds (2°C - 8°C)", "Ngưỡng an toàn (2°C - 8°C)"],
         ["Acknowledge All", "Xác nhận tất cả"], ["ACTIVE ALERTS", "CẢNH BÁO ĐANG HOẠT ĐỘNG"],
         ["CRITICAL EXCURSIONS", "VƯỢT NGƯỠNG NGHIÊM TRỌNG"], ["WARNINGS", "CẢNH BÁO"], ["RESOLVED TODAY", "ĐÃ XỬ LÝ HÔM NAY"],
@@ -81,7 +81,7 @@
         ["Generate Report", "Tạo báo cáo"], ["Export Report", "Xuất báo cáo"], ["Report Overview", "Tổng quan báo cáo"],
         ["Operational Reports", "Báo cáo vận hành"], ["Temperature Compliance", "Mức độ tuân thủ nhiệt độ"],
         ["Start Date", "Ngày bắt đầu"], ["End Date", "Ngày kết thúc"], ["Apply Filters", "Áp dụng bộ lọc"],
-        ["Agri Batch Logistics", "Điều phối lô hàng Agri"], ["Lô nông sản từ Agri Audit", "Lô nông sản từ Agri Audit"],
+        ["Agri Batch Logistics", "Điều phối lô hàng Agri"],
         ["According to Agri-Audit batches", "Theo dõi các lô hàng từ Agri-Audit"],
         ["NÔNG DÂN", "NÔNG DÂN"], ["ĐIỂM LẤY", "ĐIỂM LẤY"], ["ĐÍCH ĐẾN", "ĐÍCH ĐẾN"], ["SỐ LƯỢNG", "SỐ LƯỢNG"],
         ["KIỂM ĐỊNH", "KIỂM ĐỊNH"], ["VẬN CHUYỂN", "VẬN CHUYỂN"], ["XE / THAO TÁC", "XE / THAO TÁC"],
@@ -107,7 +107,7 @@
         ["Page", "Trang"], ["of", "/"], ["Records", "bản ghi"], ["Record", "bản ghi"], ["Showing", "Đang hiển thị"],
         ["No telemetry records logged for this sensor device", "Thiết bị này chưa có bản ghi giám sát"],
         ["Assigned to Warehouse:", "Được gán cho kho:"], ["Installed on Reefer Vehicle:", "Được lắp trên xe lạnh:"], ["Standby Sensor", "Thiết bị dự phòng"],
-        ["Cảnh báo nhiệt độ mới", "Cảnh báo nhiệt độ mới"], ["Chào mừng trở lại", "Chào mừng trở lại"]
+        ["Cảnh báo nhiệt độ mới", "Cảnh báo nhiệt độ mới"]
         , ["Last 24 Hours", "24 giờ qua"], ["Last 7 Days", "7 ngày qua"], ["Last 30 Days", "30 ngày qua"],
         ["SEVERITY", "MỨC ĐỘ"], ["DEVICE ID", "MÃ THIẾT BỊ"], ["ASSET / FACILITY", "TÀI SẢN / CƠ SỞ"],
         ["EVENT DETAIL", "CHI TIẾT SỰ KIỆN"], ["VALUE", "GIÁ TRỊ"], ["TIME", "THỜI GIAN"],
@@ -152,13 +152,13 @@
         ["BATCH / PRODUCT", "MÃ LÔ / SẢN PHẨM"], ["FARMER", "NÔNG DÂN"], ["PICKUP LOCATION", "ĐIỂM LẤY"],
         ["DESTINATION", "ĐÍCH ĐẾN"], ["QUANTITY", "SỐ LƯỢNG"], ["INSPECTION", "KIỂM ĐỊNH"], ["TRANSPORT", "VẬN CHUYỂN"],
         ["VEHICLE / ACTION", "XE / THAO TÁC"], ["No batches found", "Không tìm thấy lô hàng"],
-        ["Awaiting result", "Chờ kết quả"], ["Passed", "Đạt"], ["Rejected", "Từ chối"],
+        ["Awaiting result", "Chờ kết quả"], ["Passed", "Đạt"],
         ["Waiting for Agri to provide the destination", "Đang chờ Agri cung cấp điểm tiêu thụ"],
-        ["Waiting for pickup dispatch", "Chờ điều xe lấy hàng"], ["Picking up from farmer", "Đang đi lấy hàng"],
+        ["Waiting for pickup dispatch", "Chờ điều xe lấy hàng"], ["Picking up from farmer", "Đang đến lấy hàng"],
         ["Goods received at warehouse", "Hàng đã về kho"], ["Handed over for inspection", "Đã bàn giao kiểm định"],
         ["Approved · awaiting delivery to destination", "Đã duyệt · chờ giao điểm tiêu thụ"],
         ["Rejected · awaiting return to farmer", "Bị từ chối · chờ hoàn nông dân"],
-        ["Delivering to consumption point", "Đang giao điểm tiêu thụ"], ["Returning to farmer", "Đang hoàn về nông dân"],
+        ["Delivering to consumption point", "Đang giao đến điểm tiêu thụ"], ["Returning to farmer", "Đang hoàn hàng về nông dân"],
         ["Delivered to destination", "Đã giao điểm tiêu thụ"], ["Returned to farmer", "Đã hoàn nông dân"], ["Cancelled", "Đã hủy"],
         ["Select vehicle and dispatch", "Chọn xe và điều phối"], ["Confirm goods received at warehouse", "Xác nhận hàng đã về kho"],
         ["Hand over for inspection", "Bàn giao kiểm định"], ["Start delivery", "Xuất phát giao hàng"],
@@ -181,7 +181,7 @@
         ["Chưa có tài khoản?", "Don't have an account?"], ["Gửi yêu cầu đăng ký", "Submit registration request"],
         ["Tạo tài khoản", "Create account"], ["Yêu cầu sẽ được admin xem xét trước khi bạn có thể đăng nhập.", "Your request will be reviewed by an administrator before you can sign in."],
         ["Họ và tên", "Full name"], ["Tên đăng nhập", "Username"], ["Email công ty", "Company email"],
-        ["Vai trò đề nghị", "Requested role"], ["Nhân viên (Staff)", "Staff"],
+        ["Vai trò đề nghị", "Requested role"], ["Nhân viên", "Staff"],
         ["Tối thiểu 10 ký tự.", "At least 10 characters."], ["Nhập lại mật khẩu", "Confirm password"],
         ["Đã có tài khoản?", "Already have an account?"], ["Quay lại đăng nhập", "Back to sign in"],
         ["Quyền truy cập được cấp sau khi admin phê duyệt", "Access is granted after administrator approval"],
@@ -200,7 +200,7 @@
         ["Database report", "Báo cáo cơ sở dữ liệu"], ["All Time (Database)", "Toàn bộ thời gian (cơ sở dữ liệu)"],
         ["Today (Past 24 Hours)", "Hôm nay (24 giờ qua)"], ["Past 7 Days", "7 ngày qua"], ["Past 30 Days (Rolling)", "30 ngày gần nhất"],
         ["Q3 2026 Audit", "Kiểm tra quý 3 năm 2026"], ["Generate New Report", "Tạo báo cáo mới"],
-        ["Alerts & Incidents", "Cảnh báo và sự cố"], ["Cold chain temperature excursions, environmental anomalies, and hardware alerts", "Cảnh báo nhiệt độ chuỗi lạnh, bất thường môi trường và sự cố thiết bị"],
+        ["Alerts & Incidents", "Cảnh báo và sự cố"], ["Cold chain temperature excursions, environmental anomalies, and hardware alerts", "Cảnh báo vượt ngưỡng nhiệt độ, bất thường môi trường và sự cố phần cứng trong chuỗi lạnh"],
         ["Active Breach", "Sự cố đang hoạt động"], ["Safe Thresholds (2°C - 8°C)", "Ngưỡng an toàn (2°C - 8°C)"], ["Acknowledge All", "Xác nhận tất cả"],
         ["REFRESH", "LÀM MỚI"], ["WAREHOUSE", "KHO"], ["WAREHOUSES", "KHO LẠNH"], ["VEHICLES", "XE VẬN CHUYỂN"],
         ["DEVICES", "THIẾT BỊ"], ["REPORTS", "BÁO CÁO"], ["ALERTS", "CẢNH BÁO"],
@@ -209,7 +209,7 @@
         ["Edit Facility Details", "Sửa thông tin cơ sở"], ["Add New Cold Storage Facility", "Thêm cơ sở kho lạnh mới"],
         ["Facility Name *", "Tên cơ sở *"], ["Can Tho Mekong Regional Hub", "Trung tâm vùng Mekong Cần Thơ"],
         ["Facility Name", "Tên cơ sở"], ["Facility Code", "Mã cơ sở"], ["Warehouse Name", "Tên kho"],
-        ["Select a warehouse", "Chọn một kho"], ["Select a vehicle", "Chọn một xe"], ["Select a device", "Chọn thiết bị"],
+        ["Select a warehouse", "Chọn một kho"], ["Select a vehicle", "Chọn xe"], ["Select a device", "Chọn thiết bị"],
         ["All Regions (National)", "Tất cả khu vực (toàn quốc)"], ["Active Facilities", "Cơ sở đang hoạt động"],
         ["Maintenance / Inactive", "Bảo trì / Ngừng hoạt động"], ["Northern Region", "Miền Bắc"], ["Central Region", "Miền Trung"], ["Southern Region", "Miền Nam"],
         ["Search by warehouse name, facility code, or location...", "Tìm tên kho, mã cơ sở hoặc vị trí..."],
@@ -242,7 +242,7 @@
         ["No shipments are currently in transit.", "Hiện không có lô hàng nào đang vận chuyển."], ["BATCH / PRODUCT", "MÃ LÔ / SẢN PHẨM"],
         ["QUANTITY", "SỐ LƯỢNG"], ["STATUS", "TRẠNG THÁI"], ["VEHICLE", "XE"], ["ROUTE", "LỘ TRÌNH"],
         ["TEMPERATURE / HUMIDITY", "NHIỆT ĐỘ / ĐỘ ẨM"], ["Collecting from farmer", "Đang lấy hàng từ nông dân"],
-        ["Delivering to consumption point", "Đang giao đến điểm tiêu thụ"], ["Returning batch to farmer", "Đang hoàn hàng về nông dân"],
+        ["Returning batch to farmer", "Đang hoàn hàng về nông dân"],
         ["No live reading", "Chưa có số đo trực tiếp"], ["Updated", "Cập nhật"],
         ["Chọn vai trò được cấp trước khi phê duyệt. Tài khoản chờ duyệt chưa thể đăng nhập.", "Select the role to grant before approval. Pending accounts cannot sign in."],
         ["Chưa có tài khoản?", "Don't have an account?"], ["Đã có tài khoản?", "Already have an account?"], ["Quay lại đăng nhập", "Back to sign in"],
@@ -290,10 +290,139 @@
         ["Simulated Humidity (%)", "Độ ẩm mô phỏng (%)"], ["SIMULATED · ONLINE", "MÔ PHỎNG · TRỰC TUYẾN"],
         ["SIMULATED DATA", "DỮ LIỆU MÔ PHỎNG"], ["SIMULATED", "MÔ PHỎNG"],
         ["A device is online only while it sends live readings.", "Thiết bị chỉ trực tuyến khi đang gửi số đo mới."],
-        ["Online devices report every second. Simulated readings are labeled separately from Arduino data.", "Thiết bị trực tuyến gửi số đo mỗi giây. Dữ liệu mô phỏng được ghi nhãn riêng với Arduino."]
+        ["Online devices report every second. Simulated readings are labeled separately from Arduino data.", "Thiết bị trực tuyến gửi số đo mỗi giây. Dữ liệu mô phỏng được ghi nhãn riêng với Arduino."],
+        ["Lô nông sản | Cold Chain", "Produce batches | Cold Chain"],
+        ["No incidents matching current filter.", "Không có sự cố phù hợp với bộ lọc hiện tại."],
+        ["All notifications have been reviewed", "Tất cả thông báo đã được xem."],
+        ["Marked all notifications as read.", "Đã đánh dấu tất cả thông báo là đã đọc."],
+        ["No telemetry readings are available for this filter.", "Không có số đo giám sát phù hợp với bộ lọc này."],
+        ["Telemetry readings persisted in PostgreSQL", "Số đo giám sát đã lưu trong PostgreSQL"],
+        ["No alerts recorded in the database.", "Chưa có cảnh báo nào trong cơ sở dữ liệu."],
+        ["Unable to load alerts from the database.", "Không thể tải cảnh báo từ cơ sở dữ liệu."],
+        ["Unable to load fleet vehicles list", "Không thể tải danh sách xe vận chuyển."],
+        ["No matching vehicles found", "Không tìm thấy xe phù hợp."],
+        ["No telemetry history logged", "Chưa có lịch sử dữ liệu giám sát."],
+        ["No telemetry records logged for this vehicle yet", "Xe này chưa có bản ghi giám sát."],
+        ["Vehicle is not transporting an Agri batch", "Xe hiện không vận chuyển lô hàng Agri."],
+        ["No telemetry readings are stored for this warehouse.", "Kho này chưa có số đo giám sát được lưu."],
+        ["No cold storage facilities found", "Không tìm thấy kho lạnh."],
+        ["No devices assigned", "Chưa có thiết bị được gán."],
+        ["Registered devices", "Thiết bị đã đăng ký"],
+        ["No sensor devices attached to this facility", "Cơ sở này chưa có thiết bị cảm biến."],
+        ["No delivery vehicles assigned to this hub", "Chưa có xe vận chuyển nào được gán cho kho này."],
+        ["No device records loaded", "Chưa tải được dữ liệu thiết bị."],
+        ["Calibration dates are not stored in the current database schema.", "Cơ sở dữ liệu hiện tại chưa lưu ngày hiệu chuẩn."],
+        ["No telemetry records logged for this sensor device", "Thiết bị cảm biến này chưa có bản ghi giám sát."],
+        ["Select a device from the device list.", "Hãy chọn thiết bị trong danh sách."],
+        ["Error loading device details", "Lỗi khi tải thông tin thiết bị."],
+        ["No matching vehicles found", "Không tìm thấy xe phù hợp."],
+        ["Unable to load cold storage facilities", "Không thể tải danh sách kho lạnh."],
+        ["Facility status will appear here.", "Trạng thái kho sẽ hiển thị tại đây."],
+        ["Readings recorded in PostgreSQL.", "Số đo được lưu trong PostgreSQL."],
+        ["Telemetry readings loaded from database", "Đã tải số đo giám sát từ cơ sở dữ liệu."],
+        ["No data recorded", "Chưa có dữ liệu được ghi nhận."],
+        ["No humidity reading", "Chưa có số đo độ ẩm."],
+        ["No active route", "Không có lộ trình đang chạy."],
+        ["No active shipment in transit", "Không có lô hàng đang vận chuyển."],
+        ["Vehicle is not transporting an Agri batch", "Xe hiện không vận chuyển lô hàng Agri."],
+        ["Temperature above range", "Nhiệt độ vượt ngưỡng trên."],
+        ["Temperature below range", "Nhiệt độ thấp hơn ngưỡng dưới."],
+        ["All readings compliant", "Tất cả số đo đều trong ngưỡng an toàn."],
+        ["No live cargo sensor", "Chưa có cảm biến hàng hóa trực tiếp."],
+        ["Battery telemetry is not stored", "Chưa lưu dữ liệu pin."],
+        ["Vehicle speed is not stored", "Chưa lưu tốc độ xe."],
+        ["No destination assigned", "Chưa có điểm đến được phân công."],
+        ["No active shipment assigned to this vehicle.", "Xe này chưa được gán lô hàng đang hoạt động."],
+        ["No incidents matching the selected filter.", "Không có sự cố phù hợp với bộ lọc đã chọn."],
+        ["No user accounts found", "Không tìm thấy tài khoản người dùng."],
+        ["No registration requests found", "Không tìm thấy yêu cầu đăng ký."],
+        ["Status unavailable", "Không có thông tin trạng thái."],
+        ["Coordinates not recorded", "Chưa ghi nhận tọa độ."],
+        ["Not assigned", "Chưa được phân công."],
+        ["Unknown", "Không xác định"],
+        ["Please enter your username/email and password", "Vui lòng nhập tên đăng nhập/email và mật khẩu."],
+        ["Signed in successfully! Redirecting...", "Đăng nhập thành công! Đang chuyển trang…"],
+        ["Invalid username or password", "Tên đăng nhập hoặc mật khẩu không đúng."],
+        ["Sign in failed", "Đăng nhập thất bại."],
+        ["Unable to connect to server. Please try again.", "Không thể kết nối máy chủ. Vui lòng thử lại."],
+        ["Connection error", "Lỗi kết nối."], ["Sign In to Dashboard", "Đăng nhập vào hệ thống"],
+        ["Are you sure you want to sign out?", "Bạn có chắc muốn đăng xuất không?"],
+        ["Are you sure you want to sign out of the Cold Chain System?", "Bạn có chắc muốn đăng xuất khỏi hệ thống Cold Chain không?"],
+        ["Please select an incident from the queue", "Vui lòng chọn một sự cố trong danh sách."],
+        ["Could not acknowledge alert", "Không thể xác nhận cảnh báo."],
+        ["Could not acknowledge alerts", "Không thể xác nhận các cảnh báo."],
+        ["Could not resolve alert", "Không thể xử lý cảnh báo."],
+        ["No additional device telemetry stored.", "Không có dữ liệu giám sát bổ sung của thiết bị."],
+        ["No additional asset status stored.", "Không có trạng thái bổ sung của tài sản."],
+        ["Target Range:", "Ngưỡng mục tiêu:"], ["Recorded alert event", "Sự kiện cảnh báo đã ghi nhận"],
+        ["Copied Raw Hex Payload to Clipboard!", "Đã sao chép dữ liệu hex thô vào bộ nhớ tạm!"],
+        ["Raw packet payload is not stored in this database.", "Cơ sở dữ liệu này không lưu nội dung gói tin thô."],
+        ["No commands matching", "Không có lệnh phù hợp với"],
+        ["System thresholds saved successfully!", "Đã lưu ngưỡng hệ thống."],
+        ["New password and confirmation do not match!", "Mật khẩu mới và phần xác nhận không khớp!"],
+        ["Password updated successfully!", "Đã cập nhật mật khẩu."],
+        ["Password change failed", "Không thể đổi mật khẩu."], ["Error updating password", "Lỗi khi cập nhật mật khẩu."],
+        ["Telemetry data refreshed successfully!", "Đã làm mới dữ liệu giám sát."],
+        ["All nodes within safe 2-8°C band", "Tất cả thiết bị đều trong ngưỡng an toàn 2–8°C."],
+        ["Filters reset to default stream view", "Đã đặt lại bộ lọc về chế độ xem mặc định."],
+        ["Stream: Active", "Luồng dữ liệu: Đang chạy"], ["Stream: Paused", "Luồng dữ liệu: Đã tạm dừng"],
+        ["REALTIME STREAM", "LUỒNG DỮ LIỆU TRỰC TIẾP"], ["STREAM PAUSED", "ĐÃ TẠM DỪNG LUỒNG DỮ LIỆU"],
+        ["Live telemetry stream resumed", "Đã tiếp tục nhận dữ liệu trực tiếp."],
+        ["Live telemetry stream paused", "Đã tạm dừng nhận dữ liệu trực tiếp."],
+        ["Packet data not found", "Không tìm thấy dữ liệu gói tin."],
+        ["Choose a device and enter valid measurements.", "Chọn thiết bị và nhập số đo hợp lệ."],
+        ["Telemetry reading successfully logged to database!", "Đã lưu số đo vào cơ sở dữ liệu."],
+        ["Failed to log telemetry reading", "Không thể lưu số đo giám sát."],
+        ["No telemetry data to export!", "Không có dữ liệu giám sát để xuất!"],
+        ["Telemetry dataset exported successfully (CSV)!", "Đã xuất dữ liệu giám sát thành công (CSV)!"],
+        ["Telemetry stream chart synchronized", "Đã đồng bộ biểu đồ dữ liệu trực tiếp."],
+        ["Unable to load devices list", "Không thể tải danh sách thiết bị."],
+        ["Please enter a device token", "Vui lòng nhập mã thiết bị."],
+        ["Sensor device registered successfully!", "Đã đăng ký thiết bị cảm biến."],
+        ["Failed to register device", "Không thể đăng ký thiết bị."], ["Device information not found", "Không tìm thấy thông tin thiết bị."],
+        ["Calibration control is not connected to a device service.", "Chức năng hiệu chuẩn chưa được kết nối với dịch vụ thiết bị."],
+        ["Failed to load vehicle telemetry", "Không thể tải dữ liệu giám sát của xe."],
+        ["Error retrieving vehicle telemetry:", "Lỗi khi tải dữ liệu giám sát của xe:"],
+        ["Exporting fleet telemetry log to CSV...", "Đang xuất nhật ký dữ liệu đội xe sang CSV…"],
+        ["Fleet telemetry log exported successfully!", "Đã xuất nhật ký dữ liệu đội xe."],
+        ["Please select a vehicle to edit", "Vui lòng chọn xe cần chỉnh sửa."],
+        ["Failed to add vehicle", "Không thể thêm xe."], ["Error creating vehicle", "Lỗi khi tạo xe."],
+        ["Failed to update vehicle", "Không thể cập nhật xe."], ["Error updating vehicle", "Lỗi khi cập nhật xe."],
+        ["Unable to delete vehicle", "Không thể xóa xe."], ["Server error while deleting vehicle", "Lỗi máy chủ khi xóa xe."],
+        ["Could not create warehouse", "Không thể tạo kho."], ["Server error creating warehouse", "Lỗi máy chủ khi tạo kho."],
+        ["Facility updated successfully!", "Đã cập nhật kho."], ["Failed to update facility", "Không thể cập nhật kho."],
+        ["Error updating warehouse", "Lỗi khi cập nhật kho."], ["Could not delete warehouse", "Không thể xóa kho."],
+        ["Error deleting warehouse", "Lỗi khi xóa kho."],
+        ["No compliance audit records found to export", "Không có bản ghi kiểm định tuân thủ để xuất."],
+        ["Facility audit report downloaded (CSV)", "Đã tải báo cáo kiểm định cơ sở (CSV)."],
+        ["Custom cold chain report successfully generated & downloaded!", "Đã tạo và tải báo cáo chuỗi lạnh tùy chỉnh!"],
+        ["Your role does not have permission for this action.", "Vai trò của bạn không được phép thực hiện thao tác này."],
+        ["Farmer pickup point", "Điểm lấy hàng của nông dân"], ["Produce", "Nông sản"],
+        ["All readings compliant", "Tất cả số đo đều trong ngưỡng an toàn."]
     ];
 
-    const sortedPhrases = [...phrases].sort((a, b) => Math.max(b[0].length, b[1].length) - Math.max(a[0].length, a[1].length));
+    // Keep phrase pairs independent of their written order. Older entries contain both
+    // [English, Vietnamese] and [Vietnamese, English]; normalize them before building maps.
+    const hasVietnameseMarks = (value) => /[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i.test(value);
+    const normalizedPhrases = phrases.map(([first, second]) =>
+        hasVietnameseMarks(first) && !hasVietnameseMarks(second) ? [second, first] : [first, second]
+    );
+    const translations = { vi: new Map(), en: new Map() };
+    for (const [english, vietnamese] of normalizedPhrases) {
+        if (!english || !vietnamese || english === vietnamese) continue;
+        if (!translations.vi.has(english)) translations.vi.set(english, vietnamese);
+        if (!translations.en.has(vietnamese)) translations.en.set(vietnamese, english);
+    }
+    const patterns = {};
+    for (const language of ["vi", "en"]) {
+        const sources = [...translations[language].keys()].sort((a, b) => b.length - a.length);
+        patterns[language] = sources.length ? new RegExp(sources.map((source) => {
+            const escaped = source.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            return source.length <= 4
+                ? `(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`
+                : escaped;
+        }).join("|"), "gu") : null;
+    }
     const storageKey = "coldchain_ui_language";
     const getLanguage = () => localStorage.getItem(storageKey) || "vi";
     const excluded = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEXTAREA", "CODE"]);
@@ -323,19 +452,9 @@
     }
 
     function replacePhrases(value, language) {
-        let output = value;
-        for (const [english, vietnamese] of sortedPhrases) {
-            const from = language === "vi" ? english : vietnamese;
-            const to = language === "vi" ? vietnamese : english;
-            if (!from || from === to || !output.includes(from)) continue;
-            if (from.length <= 4) {
-                const escaped = from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-                output = output.replace(new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, "gu"), to);
-            } else {
-                output = output.split(from).join(to);
-            }
-        }
-        return output;
+        const map = translations[language === "vi" ? "vi" : "en"];
+        const pattern = patterns[language === "vi" ? "vi" : "en"];
+        return pattern ? value.replace(pattern, (match) => map.get(match) || match) : value;
     }
 
     function translateElement(root, language) {
@@ -397,6 +516,7 @@
         document.documentElement.lang = language;
         translateElement(document, language);
         updateLanguageSwitch();
+        window.dispatchEvent(new CustomEvent("coldchain:languagechange", { detail: { language } }));
     }
 
     function addStyles() {
@@ -432,6 +552,7 @@
     }
 
     window.setUiLanguage = setLanguage;
+    window.getUiLanguage = getLanguage;
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
     else init();
 })();
