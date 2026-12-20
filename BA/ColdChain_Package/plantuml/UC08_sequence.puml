@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+
+title UC08 - Quản lý xe
+participant "Nhân viên, quản trị viên" as Nguoi
+participant "Giao diện" as UI
+participant "Backend" as API
+participant "PostgreSQL" as DB
+alt Luồng thành công
+Nguoi -> UI: Chọn xe hoặc thêm xe
+UI -> API: GET /api/vehicles
+API -> DB: Kiểm tra kho và ghi delivery_vehicle
+DB -> API: Kết quả
+API -> UI: Dữ liệu phản hồi
+Nguoi -> UI: Chọn thao tác và xác nhận
+UI -> API: POST /api/vehicles hoặc PUT /api/vehicles/:id
+API -> DB: Kiểm tra kho và ghi delivery_vehicle
+DB -> API: Kết quả cập nhật
+API -> UI: Trạng thái mới hoặc lỗi
+UI -> Nguoi: Hiển thị kết quả
+else Có lỗi hoặc điều kiện không hợp lệ
+note over Nguoi: Biển số trùng hoặc kho sai thì báo lỗi; xóa cần ADMIN
+end
+@enduml

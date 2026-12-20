@@ -1,0 +1,22 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+
+title UC05 - Đổi mật khẩu
+participant "Tài khoản đã đăng nhập" as Nguoi
+participant "Giao diện" as UI
+participant "Backend" as API
+participant "PostgreSQL" as DB
+alt Luồng thành công
+Nguoi -> UI: Nhập mật khẩu hiện tại và mật khẩu mới
+UI -> API: PUT /api/auth/change-password
+API -> DB: Đọc hash và lưu hash mật khẩu mới
+DB -> API: Kết quả
+API -> UI: Dữ liệu phản hồi
+UI -> Nguoi: Hiển thị kết quả
+else Có lỗi hoặc điều kiện không hợp lệ
+note over Nguoi: Sai mật khẩu hiện tại hoặc dữ liệu không hợp lệ thì từ chối
+end
+@enduml

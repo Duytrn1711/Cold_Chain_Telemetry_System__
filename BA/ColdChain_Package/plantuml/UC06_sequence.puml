@@ -1,0 +1,22 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+
+title UC06 - Xem tổng quan
+participant "Nhân viên, quản trị viên" as Nguoi
+participant "Giao diện" as UI
+participant "Backend" as API
+participant "PostgreSQL" as DB
+alt Luồng thành công
+Nguoi -> UI: Mở tổng quan
+UI -> API: GET /api/data/summary
+API -> DB: Tổng hợp số liệu vận hành
+DB -> API: Kết quả
+API -> UI: Dữ liệu phản hồi
+UI -> Nguoi: Hiển thị kết quả
+else Có lỗi hoặc điều kiện không hợp lệ
+note over Nguoi: Lỗi kết nối thì hiển thị trạng thái tải thất bại
+end
+@enduml

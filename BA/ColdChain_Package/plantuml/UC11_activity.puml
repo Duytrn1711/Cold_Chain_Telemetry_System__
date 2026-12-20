@@ -1,0 +1,17 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+title UC11 - Mô phỏng số đo
+start
+:Chọn thiết bị hoạt động không phải Arduino;
+if (Bộ mô phỏng được bật?) then (Có)
+:Sinh nhiệt độ độ ẩm pin và tốc độ;
+:Ghi bộ đệm mô phỏng;
+:Dữ liệu mô phỏng được lưu riêng;
+else (Không)
+:Khi chưa có bảng hoặc lỗi ghi, dịch vụ ghi log, chu kỳ không chồng nhau;
+endif
+stop
+@enduml

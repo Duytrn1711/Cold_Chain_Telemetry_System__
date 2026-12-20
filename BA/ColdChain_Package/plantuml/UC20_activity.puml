@@ -1,0 +1,17 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+title UC20 - Lập báo cáo
+start
+:Chọn khoảng thời gian;
+if (Có quyền và khoảng thời gian hợp lệ?) then (Có)
+:Tải số liệu tổng hợp;
+:Hiển thị và xuất CSV khi được phép;
+:Báo cáo sử dụng dữ liệu trong phạm vi chọn;
+else (Không)
+:Không có dữ liệu thì báo rỗng, lỗi tải thì thử lại;
+endif
+stop
+@enduml

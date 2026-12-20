@@ -1,0 +1,17 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+title UC19 - Theo dõi lô hàng
+start
+:Tải danh sách lô có xe được gán;
+if (Phiên đăng nhập hợp lệ?) then (Có)
+:Tìm theo mã lô sản phẩm biển số hoặc tuyến;
+:Hiển thị trạng thái và điểm đầu cuối;
+:Người dùng xem thông tin chỉ đọc;
+else (Không)
+:Không có kết quả thì hiển thị danh sách rỗng;
+endif
+stop
+@enduml

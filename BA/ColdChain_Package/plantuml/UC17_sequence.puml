@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+
+title UC17 - Giao lô đã duyệt
+participant "Nhân viên, quản trị viên" as Nguoi
+participant "Giao diện" as UI
+participant "Backend" as API
+participant "PostgreSQL" as DB
+alt Luồng thành công
+Nguoi -> UI: Kiểm tra quyết định APPROVED và địa chỉ
+UI -> API: PATCH /api/agri-batches/:id/logistics-status: OUT_FOR_DELIVERY
+API -> DB: Kiểm tra APPROVED và địa chỉ, ghi trạng thái giao
+DB -> API: Kết quả
+API -> UI: Dữ liệu phản hồi
+Nguoi -> UI: Chọn thao tác và xác nhận
+UI -> API: PATCH logistics-status với DELIVERED
+API -> DB: Kiểm tra APPROVED và địa chỉ, ghi trạng thái giao
+DB -> API: Kết quả cập nhật
+API -> UI: Trạng thái mới hoặc lỗi
+UI -> Nguoi: Hiển thị kết quả
+else Có lỗi hoặc điều kiện không hợp lệ
+note over Nguoi: Thiếu địa chỉ hoặc chưa được duyệt thì không xuất phát
+end
+@enduml

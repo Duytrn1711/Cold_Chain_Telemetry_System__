@@ -1,0 +1,17 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+title UC15 - Điều xe lấy hàng
+start
+:Chọn kho đang hoạt động;
+if (Xe và kho hợp lệ?) then (Có)
+:Chọn xe hoạt động thuộc kho và chưa được gán lô khác;
+:Xác nhận điều xe;
+:Lô ở PICKUP_ASSIGNED, xe IN_TRANSIT;
+else (Không)
+:Xe bận hoặc kho không hợp lệ thì từ chối;
+endif
+stop
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+
+title UC09 - Quản lý thiết bị
+participant "Nhân viên, quản trị viên" as Nguoi
+participant "Giao diện" as UI
+participant "Backend" as API
+participant "PostgreSQL" as DB
+alt Luồng thành công
+Nguoi -> UI: Nhập mã thiết bị
+UI -> API: GET /api/devices
+API -> DB: Kiểm tra gán và ghi device
+DB -> API: Kết quả
+API -> UI: Dữ liệu phản hồi
+Nguoi -> UI: Chọn thao tác và xác nhận
+UI -> API: POST /api/devices hoặc PUT /api/devices/:id
+API -> DB: Kiểm tra gán và ghi device
+DB -> API: Kết quả cập nhật
+API -> UI: Trạng thái mới hoặc lỗi
+UI -> Nguoi: Hiển thị kết quả
+else Có lỗi hoặc điều kiện không hợp lệ
+note over Nguoi: Mã trùng hoặc tham chiếu sai thì từ chối; xóa cần ADMIN
+end
+@enduml

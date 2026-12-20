@@ -1,0 +1,17 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+title UC09 - Quản lý thiết bị
+start
+:Nhập mã thiết bị;
+if (Mã thiết bị và phân công hợp lệ?) then (Có)
+:Chọn kho hoặc xe nếu cần;
+:Lưu thông tin thiết bị;
+:Thiết bị có cấu hình mới;
+else (Không)
+:Mã trùng hoặc tham chiếu sai thì từ chối, xóa cần ADMIN;
+endif
+stop
+@enduml

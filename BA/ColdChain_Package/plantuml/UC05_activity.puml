@@ -1,0 +1,17 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+title UC05 - Đổi mật khẩu
+start
+:Nhập mật khẩu hiện tại và mật khẩu mới;
+if (Mật khẩu hiện tại đúng?) then (Có)
+:Xác minh mật khẩu hiện tại;
+:Băm và lưu mật khẩu mới;
+:Mật khẩu mới được lưu;
+else (Không)
+:Sai mật khẩu hiện tại hoặc dữ liệu không hợp lệ thì từ chối;
+endif
+stop
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+title UC21 - Đồng bộ qua webhook
+start
+:Xác thực secret và kiểm tra payload;
+if (Secret và sự kiện hợp lệ?) then (Có)
+:Kiểm tra event_id và trạng thái;
+:Lưu sự kiện và cập nhật lô;
+:Sự kiện hợp lệ được ghi nhận một lần;
+else (Không)
+:Secret sai, sự kiện xung đột hoặc sai trạng thái thì từ chối;
+endif
+stop
+@enduml

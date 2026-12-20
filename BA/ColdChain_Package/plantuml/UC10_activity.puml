@@ -1,0 +1,17 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+title UC10 - Nhận số đo Arduino
+start
+:Gửi số đo qua API;
+if (Token và số đo hợp lệ?) then (Có)
+:Xác thực và kiểm tra giá trị;
+:Lưu số đo và tạo cảnh báo nếu cần;
+:Số đo được lưu, cảnh báo mở được tạo khi vượt ngưỡng;
+else (Không)
+:Dữ liệu sai hoặc thiết bị ngừng hoạt động thì từ chối;
+endif
+stop
+@enduml

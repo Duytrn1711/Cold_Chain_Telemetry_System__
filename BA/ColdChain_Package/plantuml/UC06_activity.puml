@@ -1,0 +1,17 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+title UC06 - Xem tổng quan
+start
+:Mở tổng quan;
+if (Có quyền xem tổng quan?) then (Có)
+:Đọc số liệu và dữ liệu gần đây;
+:Hiển thị các chỉ số;
+:Người vận hành xem được tổng quan;
+else (Không)
+:Lỗi kết nối thì hiển thị trạng thái tải thất bại;
+endif
+stop
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+
+title UC07 - Quản lý kho
+participant "Nhân viên, quản trị viên" as Nguoi
+participant "Giao diện" as UI
+participant "Backend" as API
+participant "PostgreSQL" as DB
+alt Luồng thành công
+Nguoi -> UI: Tải danh sách kho
+UI -> API: GET /api/warehouses
+API -> DB: Đọc hoặc ghi danh mục warehouse
+DB -> API: Kết quả
+API -> UI: Dữ liệu phản hồi
+Nguoi -> UI: Chọn thao tác và xác nhận
+UI -> API: POST /api/warehouses hoặc PUT /api/warehouses/:id
+API -> DB: Đọc hoặc ghi danh mục warehouse
+DB -> API: Kết quả cập nhật
+API -> UI: Trạng thái mới hoặc lỗi
+UI -> Nguoi: Hiển thị kết quả
+else Có lỗi hoặc điều kiện không hợp lệ
+note over Nguoi: Xóa chỉ dành cho ADMIN và có thể bị chặn bởi tham chiếu
+end
+@enduml

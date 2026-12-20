@@ -1,0 +1,17 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+title UC03 - Duyệt tài khoản
+start
+:Mở danh sách tài khoản;
+if (Yêu cầu còn chờ và vai trò hợp lệ?) then (Có)
+:Chọn yêu cầu và quyết định;
+:Lưu ACTIVE hoặc REJECTED;
+:Trạng thái và người duyệt được lưu;
+else (Không)
+:Yêu cầu đã xử lý hoặc vai trò sai thì báo lỗi;
+endif
+stop
+@enduml

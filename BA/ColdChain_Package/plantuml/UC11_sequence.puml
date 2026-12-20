@@ -1,0 +1,18 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+
+title UC11 - Mô phỏng số đo
+participant "Bộ mô phỏng" as Job
+participant "PostgreSQL" as DB
+alt Luồng thành công
+Job -> DB: Đọc thiết bị hoạt động
+DB -> Job: Danh sách thiết bị
+Job -> DB: Ghi telemetry_simulation
+DB -> Job: Kết quả ghi
+else Có lỗi hoặc điều kiện không hợp lệ
+note over Job: Khi chưa có bảng hoặc lỗi ghi, dịch vụ ghi log; chu kỳ không chồng nhau
+end
+@enduml

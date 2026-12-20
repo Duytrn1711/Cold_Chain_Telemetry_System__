@@ -1,0 +1,21 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+
+title UC10 - Nhận số đo Arduino
+participant "Arduino hoặc bridge" as Nguon
+participant "Backend" as API
+participant "PostgreSQL" as DB
+alt Luồng thành công
+Nguon -> API: POST telemetry và thông tin xác thực
+API -> API: Kiểm tra token và khoảng giá trị
+API -> DB: Lưu số đo, kiểm tra cảnh báo đang mở
+API -> DB: Tạo cảnh báo nếu vượt ngưỡng và chưa có
+DB -> API: Kết quả giao dịch
+API -> Nguon: 201 hoặc lỗi
+else Có lỗi hoặc điều kiện không hợp lệ
+note over Nguon: Dữ liệu sai hoặc thiết bị ngừng hoạt động thì từ chối
+end
+@enduml

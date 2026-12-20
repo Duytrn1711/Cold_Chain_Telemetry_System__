@@ -1,0 +1,17 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+title UC18 - Hoàn lô bị từ chối
+start
+:Kiểm tra lý do từ chối và điểm lấy;
+if (Lô đã bị từ chối?) then (Có)
+:Xuất phát sang OUT_FOR_RETURN;
+:Xác nhận RETURNED;
+:Lô được hoàn và xe trở về ACTIVE;
+else (Không)
+:Chưa bị từ chối thì không cho hoàn hàng;
+endif
+stop
+@enduml

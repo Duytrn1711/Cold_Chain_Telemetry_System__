@@ -1,0 +1,17 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+title UC04 - Quản lý tài khoản
+start
+:Tải danh sách;
+if (Thao tác tài khoản được phép?) then (Có)
+:Chọn tài khoản và thao tác;
+:Kiểm tra quyền và lưu thay đổi;
+:Danh sách phản ánh thay đổi hợp lệ;
+else (Không)
+:Không cho tự đổi vai trò, tự xóa hoặc xóa quản trị viên hoạt động cuối cùng;
+endif
+stop
+@enduml

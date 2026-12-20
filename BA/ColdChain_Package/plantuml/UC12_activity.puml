@@ -1,0 +1,17 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+title UC12 - Tra cứu dữ liệu giám sát
+start
+:Chọn bộ lọc hoặc thiết bị;
+if (Số đo và quyền hợp lệ?) then (Có)
+:Tải số đo và hiển thị biểu đồ;
+:Ghi số đo thủ công khi cần;
+:Lịch sử và trạng thái hiển thị theo dữ liệu lưu;
+else (Không)
+:Số đo ngoài giới hạn đầu vào bị từ chối;
+endif
+stop
+@enduml

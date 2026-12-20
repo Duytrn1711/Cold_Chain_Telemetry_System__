@@ -1,0 +1,17 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+title UC08 - Quản lý xe
+start
+:Chọn xe hoặc thêm xe;
+if (Biển số và kho hợp lệ?) then (Có)
+:Nhập biển số và kho;
+:Lưu và tải lại danh sách;
+:Thông tin xe được lưu;
+else (Không)
+:Biển số trùng hoặc kho sai thì báo lỗi, xóa cần ADMIN;
+endif
+stop
+@enduml

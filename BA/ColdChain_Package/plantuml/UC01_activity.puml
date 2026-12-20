@@ -1,0 +1,17 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+title UC01 - Đăng nhập
+start
+:Nhập định danh và mật khẩu;
+if (Thông tin đăng nhập và trạng thái hợp lệ?) then (Có)
+:Kiểm tra thông tin và trạng thái tài khoản;
+:Cấp JWT và mở trang theo vai trò;
+:Phiên đăng nhập có vai trò được xác minh;
+else (Không)
+:Sai mật khẩu hoặc tài khoản chưa hoạt động thì từ chối đăng nhập;
+endif
+stop
+@enduml

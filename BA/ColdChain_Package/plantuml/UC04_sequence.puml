@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+
+title UC04 - Quản lý tài khoản
+participant "Quản trị viên" as Nguoi
+participant "Giao diện" as UI
+participant "Backend" as API
+participant "PostgreSQL" as DB
+alt Luồng thành công
+Nguoi -> UI: Tải danh sách
+UI -> API: GET /api/auth/users
+API -> DB: Đọc hoặc cập nhật hoặc xóa tài khoản theo quyền
+DB -> API: Kết quả
+API -> UI: Dữ liệu phản hồi
+Nguoi -> UI: Chọn thao tác và xác nhận
+UI -> API: PATCH /api/auth/users/:id/role hoặc DELETE /api/auth/users/:id
+API -> DB: Đọc hoặc cập nhật hoặc xóa tài khoản theo quyền
+DB -> API: Kết quả cập nhật
+API -> UI: Trạng thái mới hoặc lỗi
+UI -> Nguoi: Hiển thị kết quả
+else Có lỗi hoặc điều kiện không hợp lệ
+note over Nguoi: Không cho tự đổi vai trò, tự xóa hoặc xóa quản trị viên hoạt động cuối cùng
+end
+@enduml

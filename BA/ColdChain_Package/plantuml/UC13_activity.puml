@@ -1,0 +1,17 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+title UC13 - Xử lý cảnh báo
+start
+:Mở hàng đợi cảnh báo;
+if (Cảnh báo và quyền hợp lệ?) then (Có)
+:Chọn cảnh báo và xác nhận hoặc xử lý;
+:Lưu trạng thái và người xác nhận;
+:Trạng thái ACKNOWLEDGED hoặc RESOLVED được lưu;
+else (Không)
+:Không tìm thấy cảnh báo hoặc mất quyền thì báo lỗi;
+endif
+stop
+@enduml

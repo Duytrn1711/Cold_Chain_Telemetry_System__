@@ -1,0 +1,22 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+
+title UC19 - Theo dõi lô hàng
+participant "Người dùng, nhân viên, quản trị viên" as Nguoi
+participant "Giao diện" as UI
+participant "Backend" as API
+participant "PostgreSQL" as DB
+alt Luồng thành công
+Nguoi -> UI: Tải danh sách lô có xe được gán
+UI -> API: GET /api/tracking
+API -> DB: Truy vấn lô có xe và tuyến
+DB -> API: Kết quả
+API -> UI: Dữ liệu phản hồi
+UI -> Nguoi: Hiển thị kết quả
+else Có lỗi hoặc điều kiện không hợp lệ
+note over Nguoi: Không có kết quả thì hiển thị danh sách rỗng
+end
+@enduml

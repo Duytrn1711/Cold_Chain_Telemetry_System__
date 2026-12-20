@@ -1,0 +1,17 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+title UC02 - Đăng ký tài khoản
+start
+:Nhập hồ sơ và vai trò;
+if (Hồ sơ hợp lệ và chưa trùng?) then (Có)
+:Kiểm tra dữ liệu và trùng lặp;
+:Băm mật khẩu và lưu PENDING;
+:Yêu cầu chờ quản trị viên duyệt;
+else (Không)
+:Dữ liệu sai hoặc trùng thì yêu cầu sửa;
+endif
+stop
+@enduml

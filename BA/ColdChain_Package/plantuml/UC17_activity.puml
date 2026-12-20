@@ -1,0 +1,17 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+title UC17 - Giao lô đã duyệt
+start
+:Kiểm tra quyết định APPROVED và địa chỉ;
+if (Lô đã duyệt và có địa chỉ?) then (Có)
+:Xuất phát sang OUT_FOR_DELIVERY;
+:Xác nhận DELIVERED;
+:Lô hoàn tất và xe trở về ACTIVE;
+else (Không)
+:Thiếu địa chỉ hoặc chưa được duyệt thì không xuất phát;
+endif
+stop
+@enduml

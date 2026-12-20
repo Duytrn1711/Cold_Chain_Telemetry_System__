@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+
+title UC15 - Điều xe lấy hàng
+participant "Nhân viên, quản trị viên" as Nguoi
+participant "Giao diện" as UI
+participant "Backend" as API
+participant "PostgreSQL" as DB
+alt Luồng thành công
+Nguoi -> UI: Mở lô cần lấy hàng
+UI -> API: GET kho và xe
+API -> DB: Đọc kho và xe
+DB -> API: Danh mục
+API -> UI: Danh sách
+Nguoi -> UI: Chọn kho và xe, xác nhận
+UI -> API: PATCH /api/agri-batches/:id/logistics-status: PICKUP_ASSIGNED
+API -> DB: Khóa lô, kiểm tra xe và kho, ghi sự kiện
+DB -> API: Kết quả giao dịch
+API -> UI: Trạng thái mới
+UI -> Nguoi: Hiển thị kết quả
+else Có lỗi hoặc điều kiện không hợp lệ
+note over Nguoi: Xe bận hoặc kho không hợp lệ thì từ chối
+end
+@enduml

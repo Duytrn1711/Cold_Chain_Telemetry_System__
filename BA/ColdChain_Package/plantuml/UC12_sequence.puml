@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+
+title UC12 - Tra cứu dữ liệu giám sát
+participant "Nhân viên, quản trị viên" as Nguoi
+participant "Giao diện" as UI
+participant "Backend" as API
+participant "PostgreSQL" as DB
+alt Luồng thành công
+Nguoi -> UI: Chọn bộ lọc hoặc thiết bị
+UI -> API: GET /api/data
+API -> DB: Đọc hoặc ghi data và kiểm tra ngưỡng
+DB -> API: Kết quả
+API -> UI: Dữ liệu phản hồi
+Nguoi -> UI: Chọn thao tác và xác nhận
+UI -> API: POST /api/data khi ghi số đo
+API -> DB: Đọc hoặc ghi data và kiểm tra ngưỡng
+DB -> API: Kết quả cập nhật
+API -> UI: Trạng thái mới hoặc lỗi
+UI -> Nguoi: Hiển thị kết quả
+else Có lỗi hoặc điều kiện không hợp lệ
+note over Nguoi: Số đo ngoài giới hạn đầu vào bị từ chối
+end
+@enduml

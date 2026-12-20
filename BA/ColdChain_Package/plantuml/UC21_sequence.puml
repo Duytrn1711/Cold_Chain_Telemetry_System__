@@ -1,0 +1,21 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+
+title UC21 - Đồng bộ qua webhook
+participant "Agri Audit" as Nguon
+participant "Backend" as API
+participant "PostgreSQL" as DB
+alt Luồng thành công
+Nguon -> API: Gửi yêu cầu lấy hàng hoặc quyết định
+API -> API: Xác thực secret và payload
+API -> DB: Kiểm tra event_id và trạng thái
+API -> DB: Ghi sự kiện và cập nhật lô
+DB -> API: Kết quả giao dịch
+API -> Nguon: Phản hồi hoặc lỗi
+else Có lỗi hoặc điều kiện không hợp lệ
+note over Nguon: Secret sai, sự kiện xung đột hoặc sai trạng thái thì từ chối
+end
+@enduml

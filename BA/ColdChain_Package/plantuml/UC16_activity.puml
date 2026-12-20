@@ -1,0 +1,17 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+title UC16 - Bàn giao kiểm định
+start
+:Xác nhận hàng về kho;
+if (Trạng thái cho phép bàn giao?) then (Có)
+:Chuyển sang PICKED_UP;
+:Bàn giao sang AT_INSPECTION;
+:Xe được cập nhật trạng thái ACTIVE khi xác nhận về kho;
+else (Không)
+:Trạng thái trước không phù hợp thì từ chối chuyển;
+endif
+stop
+@enduml

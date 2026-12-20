@@ -1,0 +1,17 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+title UC14 - Đồng bộ lô Agri
+start
+:Đăng nhập hoặc dùng token còn hạn;
+if (Lô từ Agri hợp lệ?) then (Có)
+:Lấy danh sách lô và kiểm tra hợp lệ;
+:Nhập lô mới hoặc cập nhật quyết định khi đã bàn giao;
+:Lô được đồng bộ theo mã duy nhất;
+else (Không)
+:Lỗi API thì thử lại ở chu kỳ sau, lô không hợp lệ bị bỏ qua;
+endif
+stop
+@enduml

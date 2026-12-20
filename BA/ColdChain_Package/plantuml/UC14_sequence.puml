@@ -1,0 +1,22 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam ArrowColor #205A9C
+
+title UC14 - Đồng bộ lô Agri
+participant "Bộ đồng bộ" as Job
+participant "Agri Audit" as Agri
+participant "PostgreSQL" as DB
+alt Luồng thành công
+Job -> Agri: POST /auth/login-auditor
+Agri -> Job: Access token
+Job -> Agri: GET /batches
+Agri -> Job: Danh sách lô
+Job -> DB: Kiểm tra mã và trạng thái
+Job -> DB: Nhập lô hoặc cập nhật quyết định
+DB -> Job: Kết quả giao dịch
+else Có lỗi hoặc điều kiện không hợp lệ
+note over Job: Lỗi API thì thử lại ở chu kỳ sau, lô không hợp lệ bị bỏ qua
+end
+@enduml
