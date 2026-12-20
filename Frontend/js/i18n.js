@@ -457,6 +457,77 @@
         return pattern ? value.replace(pattern, (match) => map.get(match) || match) : value;
     }
 
+    function applyLoginLanguage(language) {
+        if (!document.body.classList.contains("login-page")) return;
+        const copy = language === "en" ? {
+            title: "Sign in | Cold Chain", heroBadge: "Cold Chain Logistics Operations",
+            heroTitle: "Safe and transparent cold-chain operations.",
+            heroDescription: "The company system manages cold storage, fleet, monitoring devices, and produce transport from pickup to destination.",
+            cardTitle: "Cold Chain System", cardDescription: "A central place for company teams to monitor and coordinate cold-chain operations.",
+            features: ["Operations management", "Temperature monitoring", "Batch coordination"],
+            featureCopy: ["Monitor company warehouses, vehicles, and devices.", "Receive telemetry and handle alerts.", "Receive goods, transfer them for inspection, deliver, or return them."],
+            companyFooter: "Internal Operations System", formHeader: "Company Staff System",
+            loginTab: "Sign in", registerTab: "Register", loginHeading: "Welcome back",
+            loginDescription: "Sign in to the Cold Chain operations system.", username: "Email or username",
+            password: "Password", usernamePlaceholder: "username or email@company.com", passwordPlaceholder: "Enter your password",
+            showPassword: "Show", remember: "Keep me signed in on this device", loginSubmit: "Sign in",
+            registerQuestion: "Don't have an account?", registerLink: "Submit registration request",
+            registerHeading: "Create account", registerDescription: "Your request will be reviewed by an administrator before you can sign in.",
+            fullName: "Full name", usernameLabel: "Username", email: "Company email", role: "Requested role",
+            staff: "Staff", user: "User", registerPassword: "Password", passwordHint: "At least 10 characters.",
+            confirmPassword: "Confirm password", registerSubmit: "Submit registration request",
+            loginQuestion: "Already have an account?", loginLink: "Back to sign in",
+            footer: "Access is granted after administrator approval"
+        } : {
+            title: "Đăng nhập | Cold Chain", heroBadge: "Hoạt động logistics chuỗi lạnh",
+            heroTitle: "Vận hành chuỗi lạnh an toàn, minh bạch.",
+            heroDescription: "Hệ thống quản lý kho lạnh, đội xe, thiết bị giám sát và quá trình vận chuyển nông sản từ điểm lấy hàng đến nơi tiêu thụ.",
+            cardTitle: "Hệ thống Cold Chain", cardDescription: "Nơi đội ngũ công ty theo dõi và điều phối hoạt động chuỗi lạnh.",
+            features: ["Quản lý vận hành", "Giám sát nhiệt độ", "Điều phối lô hàng"],
+            featureCopy: ["Theo dõi kho, phương tiện và thiết bị của công ty.", "Tiếp nhận dữ liệu giám sát và xử lý cảnh báo.", "Nhận hàng, chuyển kiểm định, giao hoặc hoàn trả."],
+            companyFooter: "Hệ thống vận hành nội bộ", formHeader: "Hệ thống nhân sự công ty",
+            loginTab: "Đăng nhập", registerTab: "Đăng ký", loginHeading: "Chào mừng trở lại",
+            loginDescription: "Đăng nhập vào hệ thống vận hành Cold Chain.", username: "Email hoặc tên đăng nhập",
+            password: "Mật khẩu", usernamePlaceholder: "tendangnhap hoặc email@congty.vn", passwordPlaceholder: "Nhập mật khẩu",
+            showPassword: "Hiện", remember: "Giữ đăng nhập trên thiết bị này", loginSubmit: "Đăng nhập",
+            registerQuestion: "Chưa có tài khoản?", registerLink: "Gửi yêu cầu đăng ký",
+            registerHeading: "Tạo tài khoản", registerDescription: "Yêu cầu sẽ được quản trị viên xem xét trước khi bạn có thể đăng nhập.",
+            fullName: "Họ và tên", usernameLabel: "Tên đăng nhập", email: "Email công ty", role: "Vai trò đề nghị",
+            staff: "Nhân viên", user: "Người dùng", registerPassword: "Mật khẩu", passwordHint: "Tối thiểu 10 ký tự.",
+            confirmPassword: "Nhập lại mật khẩu", registerSubmit: "Gửi yêu cầu đăng ký",
+            loginQuestion: "Đã có tài khoản?", loginLink: "Quay lại đăng nhập",
+            footer: "Quyền truy cập được cấp sau khi quản trị viên phê duyệt"
+        };
+        const text = (id, value) => { const element = document.getElementById(id); if (element) element.textContent = value; };
+        text("login-hero-badge", copy.heroBadge); text("login-hero-title", copy.heroTitle);
+        text("login-hero-description", copy.heroDescription); text("login-card-title", copy.cardTitle);
+        text("login-card-description", copy.cardDescription); text("login-feature-1-title", copy.features[0]);
+        text("login-feature-2-title", copy.features[1]); text("login-feature-3-title", copy.features[2]);
+        text("login-feature-1-copy", copy.featureCopy[0]); text("login-feature-2-copy", copy.featureCopy[1]);
+        text("login-feature-3-copy", copy.featureCopy[2]); text("login-company-footer", copy.companyFooter);
+        text("login-form-header", copy.formHeader); text("show-login-tab", copy.loginTab);
+        text("show-register-tab", copy.registerTab); text("login-heading", copy.loginHeading);
+        text("login-description", copy.loginDescription); text("login-username-label", copy.username);
+        text("login-password-label", copy.password); text("toggle-password", copy.showPassword);
+        text("login-remember-label", copy.remember); text("login-submit-label", copy.loginSubmit);
+        text("login-register-question", copy.registerQuestion); text("login-register-link", copy.registerLink);
+        text("register-heading", copy.registerHeading); text("register-description", copy.registerDescription);
+        text("register-name-label", copy.fullName); text("register-username-label", copy.usernameLabel);
+        text("register-email-label", copy.email); text("register-role-label", copy.role);
+        text("register-staff-option", copy.staff); text("register-user-option", copy.user);
+        text("register-password-label", copy.registerPassword); text("register-password-hint", copy.passwordHint);
+        text("register-confirm-label", copy.confirmPassword); text("register-submit-label", copy.registerSubmit);
+        text("register-login-question", copy.loginQuestion); text("register-login-link", copy.loginLink);
+        text("login-footer-status", copy.footer);
+        const username = document.getElementById("username");
+        const password = document.getElementById("password");
+        if (username) username.placeholder = copy.usernamePlaceholder;
+        if (password) password.placeholder = copy.passwordPlaceholder;
+        const toggle = document.getElementById("toggle-password");
+        if (toggle) toggle.setAttribute("aria-label", language === "en" ? "Show password" : "Hiện mật khẩu");
+        document.title = copy.title;
+    }
+
     function translateElement(root, language) {
         if (root.nodeType === Node.TEXT_NODE) {
             if (root.parentElement && excluded.has(root.parentElement.tagName)) return;
@@ -515,6 +586,7 @@
         localStorage.setItem(storageKey, language);
         document.documentElement.lang = language;
         translateElement(document, language);
+        applyLoginLanguage(language);
         updateLanguageSwitch();
         window.dispatchEvent(new CustomEvent("coldchain:languagechange", { detail: { language } }));
     }
@@ -538,6 +610,7 @@
         const language = getLanguage();
         document.documentElement.lang = language;
         translateElement(document, language);
+        applyLoginLanguage(language);
         renderLanguageSwitch();
         const observer = new MutationObserver((mutations) => {
             const lang = getLanguage();

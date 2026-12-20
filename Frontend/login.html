@@ -14,26 +14,26 @@
     <main class="login-container">
         <section class="login-hero" aria-label="Thông tin hệ thống công ty">
             <div class="company-content">
-                <div class="hero-top-badge"><span class="dot"></span><span>Cold Chain Logistics Operations</span></div>
+                <div class="hero-top-badge"><span class="dot"></span><span id="login-hero-badge">Cold Chain Logistics Operations</span></div>
                 <div class="hero-content">
-                    <h1 class="hero-title">Vận hành chuỗi lạnh an toàn, minh bạch.</h1>
-                    <p class="hero-description">Hệ thống công ty quản lý kho lạnh, đội xe, thiết bị giám sát và quá trình vận chuyển nông sản từ điểm lấy hàng đến nơi tiêu thụ.</p>
+                    <h1 class="hero-title" id="login-hero-title">Vận hành chuỗi lạnh an toàn, minh bạch.</h1>
+                    <p class="hero-description" id="login-hero-description">Hệ thống công ty quản lý kho lạnh, đội xe, thiết bị giám sát và quá trình vận chuyển nông sản từ điểm lấy hàng đến nơi tiêu thụ.</p>
                     <div class="company-info-card">
-                        <h2>Hệ thống Cold Chain</h2>
-                        <p>Một nơi để đội ngũ công ty theo dõi và điều phối hoạt động chuỗi lạnh.</p>
+                        <h2 id="login-card-title">Hệ thống Cold Chain</h2>
+                        <p id="login-card-description">Một nơi để đội ngũ công ty theo dõi và điều phối hoạt động chuỗi lạnh.</p>
                         <ul>
-                            <li><span>01</span><div><strong>Quản lý vận hành</strong><small>Theo dõi kho, phương tiện và thiết bị của công ty.</small></div></li>
-                            <li><span>02</span><div><strong>Giám sát nhiệt độ</strong><small>Tiếp nhận telemetry và xử lý cảnh báo phát sinh.</small></div></li>
-                            <li><span>03</span><div><strong>Điều phối lô hàng</strong><small>Nhận hàng, chuyển kiểm định, giao hoặc hoàn trả.</small></div></li>
+                            <li><span>01</span><div><strong id="login-feature-1-title">Quản lý vận hành</strong><small id="login-feature-1-copy">Theo dõi kho, phương tiện và thiết bị của công ty.</small></div></li>
+                            <li><span>02</span><div><strong id="login-feature-2-title">Giám sát nhiệt độ</strong><small id="login-feature-2-copy">Tiếp nhận telemetry và xử lý cảnh báo phát sinh.</small></div></li>
+                            <li><span>03</span><div><strong id="login-feature-3-title">Điều phối lô hàng</strong><small id="login-feature-3-copy">Nhận hàng, chuyển kiểm định, giao hoặc hoàn trả.</small></div></li>
                         </ul>
                     </div>
                 </div>
             </div>
-            <div class="company-footer"><span>Cold Chain</span><span>Hệ thống vận hành nội bộ</span></div>
+            <div class="company-footer"><span>Cold Chain</span><span id="login-company-footer">Hệ thống vận hành nội bộ</span></div>
         </section>
 
         <section class="login-form-section">
-            <div class="form-header-right"><span>Hệ thống nhân sự công ty</span></div>
+            <div class="form-header-right"><span id="login-form-header">Hệ thống nhân sự công ty</span></div>
             <div class="form-wrapper auth-wrapper">
                 <div class="auth-tabs" role="tablist" aria-label="Tài khoản">
                     <button type="button" class="auth-tab active" id="show-login-tab" role="tab" aria-selected="true">Đăng nhập</button>
@@ -41,40 +41,40 @@
                 </div>
 
                 <section class="auth-view active" id="login-view" aria-labelledby="show-login-tab">
-                    <div class="form-intro"><h2>Chào mừng trở lại</h2><p>Đăng nhập vào hệ thống vận hành Cold Chain.</p></div>
+                    <div class="form-intro"><h2 id="login-heading">Chào mừng trở lại</h2><p id="login-description">Đăng nhập vào hệ thống vận hành Cold Chain.</p></div>
                     <div id="login-error" class="form-alert-error" role="alert"></div>
                     <form id="login-form" class="login-form" novalidate>
                         <div class="form-group">
-                            <label for="username">Email hoặc tên đăng nhập</label>
+                            <label for="username" id="login-username-label">Email hoặc tên đăng nhập</label>
                             <input class="auth-input" type="text" id="username" name="username" placeholder="ten.dangnhap hoặc email@congty.vn" required autocomplete="username">
                         </div>
                         <div class="form-group">
-                            <div class="form-label-row"><label for="password">Mật khẩu</label></div>
+                            <div class="form-label-row"><label for="password" id="login-password-label">Mật khẩu</label></div>
                             <div class="input-with-icon"><input type="password" id="password" name="password" placeholder="Nhập mật khẩu" required autocomplete="current-password"><button type="button" id="toggle-password" class="toggle-password-btn" aria-label="Hiện mật khẩu">Hiện</button></div>
                         </div>
-                        <label class="checkbox-row"><input type="checkbox" id="remember-me" name="remember" checked><span>Giữ đăng nhập trên thiết bị này</span></label>
-                        <button type="submit" id="login-submit-btn" class="btn-primary-login"><span>Đăng nhập</span></button>
+                        <label class="checkbox-row"><input type="checkbox" id="remember-me" name="remember" checked><span id="login-remember-label">Giữ đăng nhập trên thiết bị này</span></label>
+                        <button type="submit" id="login-submit-btn" class="btn-primary-login"><span id="login-submit-label">Đăng nhập</span></button>
                     </form>
-                    <p class="auth-switch-note">Chưa có tài khoản? <button type="button" class="text-button" data-show-register>Gửi yêu cầu đăng ký</button></p>
+                    <p class="auth-switch-note"><span id="login-register-question">Chưa có tài khoản?</span> <button type="button" class="text-button" data-show-register id="login-register-link">Gửi yêu cầu đăng ký</button></p>
                 </section>
 
                 <section class="auth-view" id="register-view" aria-labelledby="show-register-tab" hidden>
-                    <div class="form-intro"><h2>Tạo tài khoản</h2><p>Yêu cầu sẽ được admin xem xét trước khi bạn có thể đăng nhập.</p></div>
+                    <div class="form-intro"><h2 id="register-heading">Tạo tài khoản</h2><p id="register-description">Yêu cầu sẽ được admin xem xét trước khi bạn có thể đăng nhập.</p></div>
                     <div id="register-error" class="form-alert-error" role="alert"></div>
                     <div id="register-success" class="form-alert-success" role="status"></div>
                     <form id="register-form" class="login-form" novalidate>
-                        <div class="form-group"><label for="register-full-name">Họ và tên</label><input class="auth-input" type="text" id="register-full-name" name="full_name" maxlength="255" autocomplete="name" required></div>
-                        <div class="form-group"><label for="register-username">Tên đăng nhập</label><input class="auth-input" type="text" id="register-username" name="username" minlength="3" maxlength="100" autocomplete="username" required></div>
-                        <div class="form-group"><label for="register-email">Email công ty</label><input class="auth-input" type="email" id="register-email" name="email" maxlength="255" autocomplete="email" required></div>
-                        <div class="form-group"><label for="register-role">Vai trò đề nghị</label><select class="auth-input" id="register-role" name="role" required><option value="STAFF">Nhân viên</option><option value="USER">Người dùng</option></select></div>
-                        <div class="form-group"><label for="register-password">Mật khẩu</label><input class="auth-input" type="password" id="register-password" name="password" minlength="10" maxlength="128" autocomplete="new-password" required><small class="field-hint">Tối thiểu 10 ký tự.</small></div>
-                        <div class="form-group"><label for="register-confirm-password">Nhập lại mật khẩu</label><input class="auth-input" type="password" id="register-confirm-password" autocomplete="new-password" required></div>
-                        <button type="submit" id="register-submit-btn" class="btn-primary-login"><span>Gửi yêu cầu đăng ký</span></button>
+                        <div class="form-group"><label for="register-full-name" id="register-name-label">Họ và tên</label><input class="auth-input" type="text" id="register-full-name" name="full_name" maxlength="255" autocomplete="name" required></div>
+                        <div class="form-group"><label for="register-username" id="register-username-label">Tên đăng nhập</label><input class="auth-input" type="text" id="register-username" name="username" minlength="3" maxlength="100" autocomplete="username" required></div>
+                        <div class="form-group"><label for="register-email" id="register-email-label">Email công ty</label><input class="auth-input" type="email" id="register-email" name="email" maxlength="255" autocomplete="email" required></div>
+                        <div class="form-group"><label for="register-role" id="register-role-label">Vai trò đề nghị</label><select class="auth-input" id="register-role" name="role" required><option value="STAFF" id="register-staff-option">Nhân viên</option><option value="USER" id="register-user-option">Người dùng</option></select></div>
+                        <div class="form-group"><label for="register-password" id="register-password-label">Mật khẩu</label><input class="auth-input" type="password" id="register-password" name="password" minlength="10" maxlength="128" autocomplete="new-password" required><small class="field-hint" id="register-password-hint">Tối thiểu 10 ký tự.</small></div>
+                        <div class="form-group"><label for="register-confirm-password" id="register-confirm-label">Nhập lại mật khẩu</label><input class="auth-input" type="password" id="register-confirm-password" autocomplete="new-password" required></div>
+                        <button type="submit" id="register-submit-btn" class="btn-primary-login"><span id="register-submit-label">Gửi yêu cầu đăng ký</span></button>
                     </form>
-                    <p class="auth-switch-note">Đã có tài khoản? <button type="button" class="text-button" data-show-login>Quay lại đăng nhập</button></p>
+                    <p class="auth-switch-note"><span id="register-login-question">Đã có tài khoản?</span> <button type="button" class="text-button" data-show-login id="register-login-link">Quay lại đăng nhập</button></p>
                 </section>
             </div>
-            <div class="login-footer-status"><span class="status-dot"></span><span>Quyền truy cập được cấp sau khi admin phê duyệt</span></div>
+            <div class="login-footer-status"><span class="status-dot"></span><span id="login-footer-status">Quyền truy cập được cấp sau khi admin phê duyệt</span></div>
         </section>
     </main>
     <script src="js/i18n.js"></script>
