@@ -1,0 +1,314 @@
+{
+  "date": "2026-12-20T14:43:02.286Z",
+  "environment": "PostgreSQL 17 local isolated; Chrome headless; Agri API mock",
+  "results": {
+    "A01": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "A02": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "A03": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "A04": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "A06": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "A05": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "A07": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "A08": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "A09": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "A11": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "A12": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "A10": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "A13": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "A14": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "A15": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "A16": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "A17": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "B01": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "B02": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "B03": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "B04": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "B05": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "B06": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "B07": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "B08": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "B09": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "B10": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "B11": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "B12": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "C01": {
+      "status": "PASS",
+      "note": "Các điều kiện đã kiểm tra đều đạt."
+    },
+    "C02": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "C03": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "C04": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "C05": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "C06": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "C07": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "C08": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "C09": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "C10": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "C11": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "C12": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "C13": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "C14": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "D01": {
+      "status": "PASS",
+      "note": "Đồng bộ thành công qua API Agri giả lập cục bộ."
+    },
+    "D02": {
+      "status": "PASS",
+      "note": "Các điều kiện đã kiểm tra đều đạt."
+    },
+    "D03": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "D04": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "D05": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "D06": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "D07": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "D08": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "D09": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "D10": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "D11": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "D12": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "D13": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "D14": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "D15": {
+      "status": "PASS",
+      "note": "Nguồn giả lập lỗi rồi phục hồi; dữ liệu mới được đồng bộ."
+    },
+    "B13": {
+      "status": "PASS",
+      "note": "Kiểm tra cửa sổ 90 giây bằng bản ghi thử đã điều chỉnh thời gian."
+    },
+    "U01": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "U02": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "U03": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "U04": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "U05": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "U06": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "U07": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "U08": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "U09": {
+      "status": "PASS",
+      "note": "Hiển thị trạng thái lô đã chuyển qua API; chuyển trạng thái đã kiểm tra ở D06–D10."
+    },
+    "U10": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "U11": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "U12": {
+      "status": "FAIL",
+      "note": "Biểu đồ chưa dựng; typeof Chart = undefined. Trang sử dụng Chart.js từ CDN."
+    },
+    "U13": {
+      "status": "BLOCKED",
+      "note": "Danh sách cảnh báo đã hiển thị; cần kiểm tra âm thanh nghe được và thao tác chuông trên thiết bị thật."
+    },
+    "U14": {
+      "status": "PASS",
+      "note": "Kết quả khớp mong đợi."
+    },
+    "U15": {
+      "status": "PASS",
+      "note": "Trạng thái online/offline trên giao diện khớp dữ liệu thử."
+    },
+    "U16": {
+      "status": "PASS",
+      "note": "Đã đổi VI/EN và đối chiếu tiêu đề ở đăng nhập, kho, xe, cảnh báo, lô hàng, tài khoản và theo dõi."
+    },
+    "U17": {
+      "status": "PASS",
+      "note": "Đã kiểm tra lưu ngôn ngữ khi tải lại; kích thước điện thoại được kiểm tra ở U18."
+    },
+    "U18": {
+      "status": "PASS",
+      "note": "Đã thử chiều rộng 390 px và khôi phục tải dữ liệu sau mất mạng."
+    }
+  }
+}

@@ -1,0 +1,36 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F5F8FC
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam classBackgroundColor white
+skinparam classBorderColor #215B98
+skinparam componentBackgroundColor white
+title Biểu đồ thành phần Cold Chain
+package "Frontend" {
+  [Giao diện web] as ui
+  [API client (api.js)] as client
+}
+package "Backend Express" {
+  [Routes] as routes
+  [Auth middleware] as auth
+  [Controllers] as ctrl
+  [Agri Audit poller] as poller
+  [Telemetry simulator] as sim
+  [db.js / pg Pool] as pool
+}
+cloud "Agri Audit API" as agri
+database "PostgreSQL" as db
+component "Arduino bridge" as bridge
+ui --> client
+client --> routes : HTTP / JWT
+routes --> auth
+routes --> ctrl
+ctrl --> pool : SQL
+poller --> pool
+sim --> pool
+pool --> db
+poller --> agri : login / GET batches
+bridge --> routes : POST telemetry
+@enduml

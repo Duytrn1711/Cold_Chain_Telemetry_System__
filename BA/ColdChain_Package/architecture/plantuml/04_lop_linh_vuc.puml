@@ -1,0 +1,62 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F5F8FC
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam classBackgroundColor white
+skinparam classBorderColor #215B98
+skinparam componentBackgroundColor white
+title Biểu đồ lớp lĩnh vực Cold Chain
+class "Tài khoản" as Account {
+  Vai trò
+  Trạng thái
+}
+class "Kho lạnh" as Warehouse {
+  Tên, vị trí
+  Trạng thái
+}
+class "Xe vận chuyển" as Vehicle {
+  Biển số
+  Trạng thái
+}
+class "Thiết bị" as Device {
+  Mã thiết bị
+  Trạng thái kết nối
+}
+class "Số đo" as Reading {
+  Nhiệt độ, độ ẩm
+  Pin, tốc độ, thời gian
+}
+class "Cảnh báo" as Alert {
+  Loại, nội dung
+  Trạng thái xử lý
+}
+class "Lô nông sản" as Batch {
+  Sản phẩm, nguồn gốc
+  Số lượng, đơn vị
+}
+class "Điều phối lô" as Operation {
+  Kho, xe, đích đến
+  Kết quả kiểm định
+}
+class "Sự kiện lô" as Event {
+  Loại sự kiện
+  Thời điểm
+}
+Warehouse "1" -- "0..*" Vehicle : quản lý
+Warehouse "0..1" -- "0..*" Device : bố trí
+Vehicle "0..1" -- "0..*" Device : gắn
+Device "1" -- "0..*" Reading : ghi nhận
+Device "1" -- "0..*" Alert : phát sinh
+Batch "1" -- "1" Operation
+Operation "1" -- "0..*" Event
+Warehouse "0..1" -- "0..*" Operation : nhận hàng
+Vehicle "0..1" -- "0..*" Operation : vận chuyển
+Account ..> Alert : xử lý theo quyền
+Account ..> Operation : điều phối theo quyền
+note bottom of Batch
+  Nguồn lô là Agri Audit.
+  farmer_id tham chiếu hệ thống ngoài.
+end note
+@enduml

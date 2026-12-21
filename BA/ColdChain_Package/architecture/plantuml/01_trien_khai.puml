@@ -1,0 +1,32 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F5F8FC
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam classBackgroundColor white
+skinparam classBorderColor #215B98
+skinparam componentBackgroundColor white
+title Biểu đồ triển khai Cold Chain
+node "Trình duyệt" as browser <<device>> { artifact "Frontend HTML / CSS / JS" as ui }
+node "Máy kết nối Arduino" as edge <<device>> {
+  artifact "Arduino" as arduino
+  artifact "Serial bridge" as bridge
+  arduino --> bridge : USB / Serial
+}
+node "Render Web Service" as render {
+  node "Node.js" as nodejs <<executionEnvironment>> {
+    artifact "Express API và static files" as api
+    artifact "Agri Audit poller" as poller
+    artifact "Telemetry simulator" as sim
+  }
+}
+database "Neon PostgreSQL" as db
+cloud "Agri Audit API" as agri
+ui --> api : HTTPS / JSON
+bridge --> api : HTTPS telemetry
+api --> db : PostgreSQL / TLS
+poller --> db : PostgreSQL / TLS
+sim --> db : PostgreSQL / TLS
+poller --> agri : HTTPS login + GET /batches
+@enduml

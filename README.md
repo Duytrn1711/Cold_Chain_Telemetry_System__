@@ -1,214 +1,214 @@
 # Cold Chain Telemetry System
 
-Cold Chain là dịch vụ tiếp nhận yêu cầu lấy lô hàng từ Agri-Audit, quản lý vận chuyển đến điểm kiểm định, rồi giao đến điểm tiêu thụ nếu lô được duyệt hoặc trả về địa chỉ nông dân nếu bị từ chối. Danh mục kho, xe, thiết bị, telemetry, cảnh báo, lô hàng và lịch sử vận hành được lưu trong PostgreSQL.
+Hệ thống quản lý chuỗi lạnh dành cho doanh nghiệp vận tải nông sản. Cold Chain đồng bộ lô hàng từ Agri Audit, điều phối kho và xe, theo dõi nhiệt độ và độ ẩm, xử lý cảnh báo và tra cứu hành trình từ nông dân đến kho, điểm tiêu thụ hoặc chiều hoàn trả.
 
-Cold Chain cung cấp API tích hợp cho Agri-Audit và giao diện vận hành cho nhân viên. Có thể chọn webhook push từ Agri-Audit hoặc polling pull do Cold Chain chủ động chạy; chế độ pull không cần thay đổi mã nguồn Agri-Audit.
+## Chức năng
 
-Cold Chain dùng chế độ pull: cấu hình thông tin đăng nhập admin Agri-Audit trong Environment Variables thì Cold Chain tự gọi API `/batches` ngay khi khởi động và mỗi 5 giây. Mỗi `batch_code` chỉ được nhập một lần.
+- Quản lý kho, xe và thiết bị giám sát.
+- Nhận số đo từ thiết bị qua HTTP hoặc cầu nối Arduino USB, lưu vào PostgreSQL và phát hiện nhiệt độ ngoài ngưỡng 2–8°C.
+- Đồng bộ lô hàng và kết quả kiểm định từ Agri Audit bằng polling. Có API webhook tùy chọn.
+- Điều phối lấy hàng, bàn giao kiểm định, giao hàng hoặc hoàn trả; xem lịch sử trạng thái, xe và kho.
+- Quản lý yêu cầu đăng ký, vai trò và tài khoản. Người dùng có thể tra cứu lô và tuyến vận chuyển trong phạm vi được cấp quyền.
+- Giao diện tiếng Việt và tiếng Anh, bảng điều khiển, biểu đồ, cảnh báo và báo cáo.
+- Bộ mô phỏng telemetry tùy chọn phục vụ demo, lưu riêng với dữ liệu cảm biến.
 
-## Yêu cầu
+## Kiến trúc
 
-- Node.js và npm
-- PostgreSQL
-- Tạo database rỗng trước khi chạy schema
+Frontend HTML/CSS/JavaScript được Express phục vụ cùng API REST. Backend Node.js dùng JWT và `pg` connection pool để kết nối PostgreSQL cục bộ hoặc Neon. Tác vụ đồng bộ Agri Audit và mô phỏng chạy trong tiến trình backend.
 
-## Cài đặt
+```text
+Trình duyệt ── HTTP(S) ──> Express / Node.js ── PostgreSQL ──> Neon hoặc PostgreSQL local
+                                 │
+                                 ├── HTTPS polling ──> Agri Audit API
+                                 └── nhận telemetry <── Arduino / USB bridge
+```
+
+## Cấu trúc dự án
+
+| Thư mục | Nội dung |
+|---|---|
+| `Backend/app.js`, `db.js` | Khởi động Express, cấu hình kết nối PostgreSQL |
+| `Backend/routes/`, `controllers/` | API, xác thực, phân quyền và nghiệp vụ |
+| `Backend/services/` | Đồng bộ Agri Audit và mô phỏng telemetry |
+| `Backend/schema.sql`, `migrations/` | Schema nền và các thay đổi SQL |
+| `Backend/scripts/` | Tạo admin, kiểm tra Neon và cầu nối Arduino |
+| `Frontend/` | Trang HTML, CSS và JavaScript |
+| `BA/` | Tài liệu phân tích nghiệp vụ và biểu đồ PlantUML |
+| `QA/` | Tài liệu và công cụ kiểm thử |
+
+## Cài đặt local
+
+### Yêu cầu
+
+- Node.js 18 trở lên và npm.
+- PostgreSQL hoặc một database Neon.
+- PowerShell cho các ví dụ lệnh bên dưới. Cần `psql` nếu thiết lập SQL từ terminal.
+
+### 1. Cài thư viện
+
+Chạy từ thư mục gốc dự án.
+
+```powershell
+npm ci --prefix Backend
+if (!(Test-Path .\Backend\.env)) { Copy-Item .\Backend\.env.example .\Backend\.env }
+```
+
+Nếu đã có `Backend/.env`, giữ nguyên tệp hiện có và chỉ bổ sung biến cần thiết. Backend đọc biến môi trường tiến trình, sau đó `.env.local` ở thư mục gốc và `Backend/.env`. Giá trị đã có được ưu tiên.
+
+### 2. Cấu hình database
+
+Với PostgreSQL local, tạo database rỗng rồi điền `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` trong `Backend/.env`. Nếu dùng Neon, đặt `DATABASE_URL` bằng chuỗi kết nối Neon có TLS trong `.env.local` hoặc biến môi trường. Khi có `DATABASE_URL`, ứng dụng ưu tiên chuỗi này.
+
+Đặt `JWT_SECRET` ngẫu nhiên, riêng cho từng môi trường. Không commit tệp chứa mật khẩu, token hay chuỗi kết nối.
+
+### 3. Khởi tạo schema cho database mới
+
+Ví dụ với PostgreSQL local, thay tên database và tài khoản theo môi trường. Các lệnh SQL sau dành cho database rỗng.
 
 ```powershell
 createdb -U postgres cold_chain_telemetry
-psql -U postgres -d cold_chain_telemetry -f .\Backend\schema.sql
-psql -U postgres -d cold_chain_telemetry -f .\Backend\migrations\20261113_agri_batches.sql
-psql -U postgres -d cold_chain_telemetry -f .\Backend\migrations\20261113_user_registration.sql
-Copy-Item .\Backend\.env.example .\Backend\.env
-Set-Location .\Backend
-npm install
+psql -v ON_ERROR_STOP=1 -U postgres -d cold_chain_telemetry -f .\Backend\schema.sql
+psql -v ON_ERROR_STOP=1 -U postgres -d cold_chain_telemetry -f .\Backend\migrations\20261113_agri_batches.sql
+psql -v ON_ERROR_STOP=1 -U postgres -d cold_chain_telemetry -f .\Backend\migrations\20261113_user_registration.sql
+psql -v ON_ERROR_STOP=1 -U postgres -d cold_chain_telemetry -f .\Backend\migrations\20261114_agri_batch_farmer_fields.sql
+psql -v ON_ERROR_STOP=1 -U postgres -d cold_chain_telemetry -f .\Backend\migrations\20261115_agri_batch_field_constraints.sql
+psql -v ON_ERROR_STOP=1 -U postgres -d cold_chain_telemetry -f .\Backend\migrations\20261115_split_agri_batch_logistics.sql
+psql -v ON_ERROR_STOP=1 -U postgres -d cold_chain_telemetry -f .\Backend\migrations\20261123_telemetry_simulation.sql
+psql -v ON_ERROR_STOP=1 -U postgres -d cold_chain_telemetry -f .\Backend\migrations\20261124_merge_manager_operator_roles_into_staff.sql
+psql -v ON_ERROR_STOP=1 -U postgres -d cold_chain_telemetry -f .\Backend\migrations\20261124_vehicle_battery_speed.sql
 ```
 
-Điền thông tin database và `JWT_SECRET` (tối thiểu 32 ký tự) trong `.env`. Chỉ cần `AGRI_WEBHOOK_SECRET` nếu dùng webhook push; chế độ polling pull không cần shared secret này. Đặt thông tin bootstrap admin mạnh trước khi tạo tài khoản:
+Với Neon, có thể mở SQL Editor, chọn đúng database và chạy các tệp theo thứ tự trên. Sao lưu trước khi nâng cấp database đã có dữ liệu. Kiểm tra schema và các migration đã áp dụng trước khi chạy phần còn thiếu. Một số migration thêm constraint hoặc chuyển dữ liệu nên không chạy lặp tùy ý.
+
+### 4. Tạo admin và chạy
+
+Trong `Backend/.env`, đặt `BOOTSTRAP_ADMIN_USERNAME`, `BOOTSTRAP_ADMIN_PASSWORD` (ít nhất 12 ký tự) và `BOOTSTRAP_ADMIN_NAME`. Sau đó chạy
 
 ```powershell
-npm run bootstrap-admin
-npm start
+npm run bootstrap-admin --prefix Backend
+npm start --prefix Backend
 ```
 
-Ứng dụng mặc định chạy tại `http://localhost:3000`. Không chạy `schema.sql` trên database đã có dữ liệu: file này tạo schema cho database mới. Với database hiện có, sao lưu trước và chạy migration bổ sung Agri batches; không nạp lại seed/demo data.
+Mở [http://localhost:3000](http://localhost:3000). Xóa thông tin bootstrap khỏi môi trường sau khi tạo admin. Người dùng mới gửi yêu cầu đăng ký và chờ admin phê duyệt.
 
-## Luồng lô hàng
+Kiểm tra nhanh [http://localhost:3000/api/health](http://localhost:3000/api/health). Endpoint này kiểm tra tiến trình HTTP. Admin có thể gọi `GET /api/test-db` với JWT để kiểm tra PostgreSQL.
 
-1. Agri-Audit gửi yêu cầu lấy lô hàng đến địa chỉ nông dân.
-2. Nhân viên Cold Chain chọn xe và kho tiếp nhận; lô chuyển sang `PICKUP_ASSIGNED` (đang đi lấy hàng). Khi hàng về kho, nhân viên xác nhận để chuyển `PICKED_UP`, rồi bàn giao kiểm định ở trạng thái `AT_INSPECTION`.
-3. Agri-Audit gửi quyết định kiểm định. `APPROVED` chuyển lô sang `DELIVERY_READY`; Cold Chain giao đến `consumption_address`. `REJECTED` chuyển sang `RETURN_READY`; địa chỉ trả hàng là `pickup_address`.
-4. Nhân viên ghi nhận `OUT_FOR_DELIVERY` rồi `DELIVERED`, hoặc `OUT_FOR_RETURN` rồi `RETURNED`.
+## Phân quyền
 
-Các trạng thái giao/hoàn trả được backend giới hạn theo quyết định kiểm định. Mỗi event webhook có `event_id` duy nhất để chống xử lý lặp; event ID đã dùng cho lô khác sẽ bị từ chối.
+| Vai trò | Quyền chính |
+|---|---|
+| Admin | Quản lý tài khoản, phê duyệt và phân vai trò; quản lý vận hành, xóa các tài nguyên theo quyền |
+| Staff | Quản lý kho, xe, thiết bị, telemetry, cảnh báo và điều phối lô hàng |
+| User | Xem thông tin lô và tuyến vận chuyển qua trang theo dõi |
 
-## API tích hợp Agri-Audit
+Backend chuẩn hóa vai trò Manager và Operator cũ thành Staff. Việc kiểm tra quyền được thực hiện tại API.
 
-### Đồng bộ chủ động từ Agri-Audit (không cần sửa Agri-Audit)
+## Tích hợp Agri Audit
 
-Cold Chain đăng nhập tài khoản Auditor ở `POST /auth/login-auditor`, lấy `access_token`, rồi gọi `GET /batches` với `Authorization: Bearer <token>`. Đặt các biến sau trong Render Environment của Cold Chain:
+### Đồng bộ chủ động
+
+Đặt các biến sau trong môi trường backend Cold Chain. Dùng tài khoản Auditor có quyền đọc danh sách lô trên Agri Audit.
 
 ```text
 AGRI_AUDIT_API_URL=https://agri-audit-chain-backend.onrender.com
-AGRI_AUDIT_AUDITOR_IDENTIFIER=<email hoặc username Auditor Agri-Audit>
-AGRI_AUDIT_AUDITOR_PASSWORD=<mật khẩu Auditor Agri-Audit>
-AGRI_AUDIT_POLL_INTERVAL_MS=5000
+AGRI_AUDIT_AUDITOR_IDENTIFIER=<tài khoản Auditor>
+AGRI_AUDIT_AUDITOR_PASSWORD=<mật khẩu Auditor>
+AGRI_AUDIT_POLL_INTERVAL_MS=3000
 ```
 
-Polling bắt đầu khi Cold Chain khởi động. Dùng tài khoản Auditor dành cho tích hợp; các thông tin đăng nhập chỉ được lưu trên backend Cold Chain, không đưa vào frontend hoặc Git. Access token được giữ trong bộ nhớ và làm mới trước khi hết hạn; nếu API Agri-Audit không truy cập được, Cold Chain ghi lỗi đã khử thông tin nhạy cảm và thử lại ở chu kỳ kế tiếp.
+Cold Chain gọi `POST /auth/login-auditor`, rồi đọc `GET /batches` bằng bearer token. Poller chạy ngay khi khởi động và kiểm tra định kỳ, với khoảng thời gian cấu hình giới hạn từ 2 đến 5 giây. Lỗi mạng, thời gian khởi động dịch vụ và chu kỳ xử lý có thể làm dữ liệu xuất hiện muộn hơn. Agri Audit không cần gọi webhook để dùng chế độ này.
 
-Cold Chain tạo yêu cầu lấy hàng khi phát hiện `batch_code` mới. Poller đọc thông tin điểm tiêu thụ từ `/batches` khi tạo lô và cập nhật lại trong các chu kỳ tiếp theo, gồm `consumption_point_name` / `consumption_address`, chuỗi `destination`, hoặc các trường tương đương `destination_*`. Khi Agri-Audit đổi trạng thái sang `AUDITED` hoặc `REJECTED`, quyết định được đồng bộ sau khi lô đã ở `AT_INSPECTION`. Nếu API Agri-Audit không trả tên/địa chỉ điểm tiêu thụ trong dữ liệu lô, Cold Chain không thể tự suy ra giá trị này; khi đó cần bổ sung trường vào phản hồi `/batches` của Agri-Audit.
+Lô mới được nhập theo mã lô. Kết quả `AUDITED` hoặc `REJECTED` được đồng bộ khi lô đã được bàn giao kiểm định. Điểm tiêu thụ chỉ hiển thị nếu API Agri Audit trả dữ liệu tương ứng. Giá trị thiếu sẽ cần được cung cấp từ hệ thống nguồn.
 
-Polling lấy toàn bộ danh sách `/batches` mỗi chu kỳ vì API hiện chưa có bộ lọc trạng thái hoặc phân trang. Lô sẽ được phát hiện trong tối đa khoảng 5 giây sau khi Agri-Audit tạo; API đọc định kỳ không thể đảm bảo đồng bộ đúng cùng thời điểm tạo lô.
+### Luồng vận hành
 
-Base URL: `http://<cold-chain-host>:3000/api/integrations/agri/batches`. Hai webhook dùng header dùng chung bí mật:
+1. Lô mới ở trạng thái chờ điều phối (`PICKUP_REQUESTED`).
+2. Nhân viên chọn kho và xe, chuyển sang `PICKUP_ASSIGNED`.
+3. Xác nhận hàng về kho (`PICKED_UP`), sau đó bàn giao kiểm định (`AT_INSPECTION`).
+4. Khi được duyệt, lô chuyển sang `DELIVERY_READY`. Nhân viên xuất phát và xác nhận giao qua `OUT_FOR_DELIVERY` → `DELIVERED`.
+5. Khi bị từ chối, lô chuyển sang `RETURN_READY`. Nhân viên xác nhận hoàn trả qua `OUT_FOR_RETURN` → `RETURNED`.
 
-```text
-x-agri-webhook-secret: <AGRI_WEBHOOK_SECRET>
-Content-Type: application/json
-```
+### API webhook tùy chọn
 
-### Tạo yêu cầu lấy hàng
+Khi hệ thống nguồn có thể gửi sự kiện, cấu hình `AGRI_WEBHOOK_SECRET` trên backend và gửi cùng giá trị qua header `x-agri-webhook-secret`.
 
-`POST /pickup-requests`
+- `POST /api/integrations/agri/batches/pickup-requests` — tạo yêu cầu lấy hàng.
+- `POST /api/integrations/agri/batches/:batchCode/inspection-decision` — gửi quyết định kiểm định.
 
-Agri-Audit gửi các trường nông dân đã nhập cùng `event_id` và `batch_code` do hệ thống tự sinh:
+Sử dụng `event_id` duy nhất cho mỗi sự kiện. Quyết định duyệt cần địa chỉ tiêu thụ; quyết định từ chối cần lý do. Tránh bật hai luồng gửi cùng dữ liệu nếu chưa kiểm tra cơ chế chống trùng.
 
-```json
-{
-  "event_id": "evt-unique-001",
-  "batch_code": "AGR-2026-0001",
-  "product_name": "Tomato",
-  "product_type": "Fresh produce",
-  "origin": "Farm address, commune, district, province",
-  "quantity": 250,
-  "unit": "kg",
-  "production_date": "2026-11-12",
-  "expiry_date": "2026-11-20",
-  "note": "Harvested this morning",
-  "producer_name": "Nguyen Van A",
-  "farmer_id": 2042
-}
-```
+## API chính
 
-Bắt buộc từ form nông dân: `product_name` và `product_type` dài 2–200 ký tự, `origin` dài 2–200 ký tự, `quantity` lớn hơn 0 và `unit` dài 1–50 ký tự. `production_date`, `expiry_date`, `note`, `producer_name` và `farmer_id` là tùy chọn. `event_id` và `batch_code` là metadata do Agri-Audit tự sinh; chúng cùng trạng thái kiểm định/điều phối được lưu trong `cold_chain_batch_operations`. Bảng `agri_batches` chỉ lưu dữ liệu lô trong ảnh và khóa kỹ thuật `id`. `origin` được dùng làm địa chỉ lấy hàng và hoàn trả nông dân. `producer_name` có thể null; `farmer_id` là mã tham chiếu từ Agri-Audit, không có khóa ngoại cục bộ. Gửi lại cùng event/lô trả bản ghi hiện tại mà không tạo event mới.
+Các API vận hành yêu cầu header `Authorization: Bearer <JWT>`. API đăng nhập và đăng ký dùng JSON.
 
-### Gửi quyết định kiểm định
-
-`POST /:batchCode/inspection-decision`
-
-Duyệt:
-
-```json
-{
-  "event_id": "evt-unique-002",
-  "decision": "APPROVED",
-  "consumption_point_name": "Distribution market",
-  "consumption_address": "Market address, district, province",
-  "consumption_latitude": 10.2345678,
-  "consumption_longitude": 106.2345678,
-  "decided_at": "2026-11-13T08:30:00Z"
-}
-```
-
-Từ chối:
-
-```json
-{
-  "event_id": "evt-unique-003",
-  "decision": "REJECTED",
-  "reason": "Inspection criteria not met",
-  "decided_at": "2026-11-13T08:30:00Z"
-}
-```
-
-`event_id` là duy nhất toàn hệ thống; từ chối bắt buộc có `reason`; duyệt bắt buộc có `consumption_address`. Khi trả hàng, Cold Chain dùng địa chỉ nông dân đã gửi trong yêu cầu lấy hàng.
-
-## API vận hành Cold Chain
-
-Các endpoint dưới cần JWT. Danh sách lô yêu cầu vai trò STAFF trở lên; cập nhật luồng cần MANAGER trở lên.
-
-- `GET /api/agri-batches?status=PICKUP_REQUESTED`
-- `GET /api/agri-batches/:id`
-- `PATCH /api/agri-batches/:id/logistics-status`
-
-Danh sách và chi tiết lô trả thêm `vehicle_license_plate` (biển số xe đã chọn) và `warehouse_name` (kho tiếp nhận), bên cạnh `vehicle_id`, `warehouse_id`, `logistics_status` và `external_batch_code`. Hai trường tên xe/kho là `null` trước khi điều phối.
-
-Ví dụ body cập nhật:
-
-```json
-{
-  "logistics_status": "PICKUP_ASSIGNED",
-  "vehicle_id": 3,
-  "warehouse_id": 2,
-  "note": "Assigned for farm pickup"
-}
-```
-
-Giao diện `/pages/agri-batches.html` cho phép tra cứu lô, gán phương tiện/kho và cập nhật các bước vận chuyển. Dữ liệu lô hiển thị từ PostgreSQL.
-
-## Nhận telemetry từ Arduino
-
-`db.js` chỉ quản lý PostgreSQL connection pool; nó không đọc cổng USB/COM. Arduino có Wi-Fi (ví dụ ESP32) gửi JSON qua HTTPS đến `POST /api/integrations/arduino/telemetry`. Khi nhận gói đầu tiên, backend tự đăng ký `device_token` vào bảng `device`; mỗi gói được ghi vào bảng `data`. Nếu gói không có humidity, backend lưu `0` thay vì `NULL`. Cảnh báo nhiệt độ ngoài ngưỡng 2–8°C cũng được tạo.
-
-Cấu hình trên Render: `ARDUINO_INGEST_TOKEN` bằng một secret riêng; tùy chọn `ARDUINO_DEVICE_TOKEN` để gán cố định mã device (mặc định trong `.env.example` là `ARDUINO-ESP32-01`); tùy chọn `ARDUINO_WAREHOUSE_ID` hoặc `ARDUINO_VEHICLE_ID` để gắn device vào một kho hoặc xe. Nếu token device cố định không được cấu hình, mỗi gói phải gửi `device_token`.
-
-```text
-POST https://<cold-chain-host>/api/integrations/arduino/telemetry
-x-arduino-token: <ARDUINO_INGEST_TOKEN>
-Content-Type: application/json
-```
-
-```json
-{
-  "temperature": 5.6
-}
-```
-
-Có thể gửi thêm `humidity` nếu Arduino có cảm biến ẩm. Nếu thiết bị có thêm cảm biến pin hoặc GPS, gửi kèm `battery_percent` (0–100) và `speed_kmh` (0–250); hai giá trị này là tùy chọn và để trống nếu phần cứng không cung cấp. Nếu Arduino chỉ giao tiếp USB/Serial (không có Wi-Fi), dịch vụ Cold Chain trên Render không thể đọc trực tiếp cổng COM của máy tính; cần chạy bridge trên máy đang cắm Arduino để chuyển Serial sang endpoint HTTPS này.
-
-Trên Windows, bridge có sẵn tại `Backend/scripts/arduino-serial-bridge.ps1`. Arduino cần in mỗi lần đo thành một object JSON trên một dòng, ví dụ `{"temperature":5.6,"humidity":0,"battery_percent":92,"speed_kmh":36.5}`. Chỉ gửi các trường pin/tốc độ khi phần cứng thực sự đo được. Chạy PowerShell trên máy đang cắm Arduino; bridge sẽ hỏi secret theo dạng ẩn:
-
-```powershell
-$env:ARDUINO_DEVICE_TOKEN = "ARDUINO-ESP32-USB-01"
-.\Backend\scripts\arduino-serial-bridge.ps1 -PortName COM5 -BaudRate 9600
-```
-
-Thay `COM5` và `9600` bằng cổng COM/baud rate thật của board. Bridge mặc định trừ `20°C` khỏi nhiệt độ Arduino trước khi gửi; truyền `-TemperatureOffset 0` nếu không muốn hiệu chỉnh. Terminal hiển thị cả số gốc và số đã hiệu chỉnh. Nếu `ARDUINO_DEVICE_TOKEN` đã được đặt trên Render, có thể bỏ dòng gán token device ở máy bridge. Khi nhận gói đầu tiên, Cold Chain đăng ký device tự động và bắt đầu ghi telemetry.
-
-## Các trang giao diện
-
-| Trang | Đường dẫn |
+| Phương thức và đường dẫn | Chức năng |
 |---|---|
-| Đăng nhập | `/login.html` |
-| Dashboard | `/dashboard.html` |
-| Kho | `/pages/warehouses.html` |
-| Chi tiết kho | `/pages/warehouses-detail.html?id=1` |
-| Xe vận chuyển | `/pages/vehicles.html` |
-| Chi tiết xe | `/pages/vehicles-detail.html?id=1` |
-| Thiết bị | `/pages/devices.html` |
-| Chi tiết thiết bị | `/pages/devices-detail.html?id=1` |
-| Telemetry | `/pages/data.html` |
-| Cảnh báo | `/pages/alerts.html` |
-| Báo cáo | `/pages/reports.html` |
+| `POST /api/auth/login`, `POST /api/auth/register` | Đăng nhập, gửi yêu cầu đăng ký |
+| `GET /api/auth/registration-requests`, `PATCH /api/auth/users/:id/approval` | Admin duyệt đăng ký |
+| `GET /api/auth/users`, `PATCH /api/auth/users/:id/role`, `DELETE /api/auth/users/:id` | Admin quản lý tài khoản |
+| `/api/warehouses`, `/api/vehicles`, `/api/devices` | Danh mục kho, xe và thiết bị |
+| `GET /api/data`, `GET /api/data/device/:deviceId` | Đọc telemetry |
+| `GET /api/alerts`, `POST /api/alerts/acknowledge-all` | Xem và xác nhận cảnh báo |
+| `GET /api/agri-batches`, `GET /api/agri-batches/:id` | Danh sách và chi tiết lô |
+| `PATCH /api/agri-batches/:id/logistics-status` | Cập nhật bước vận hành |
+| `GET /api/tracking` | Theo dõi lô và điểm đầu/cuối tuyến |
+| `POST /api/integrations/arduino/telemetry` | Nhận số đo với token tích hợp |
 
-## Kiểm thử
+Trang điều phối tại `/pages/agri-batches.html`, theo dõi tại `/pages/tracking.html`. Các trang kho, xe, thiết bị, cảnh báo và báo cáo nằm trong `Frontend/pages/`.
 
-Tài liệu kiểm thử thủ công: [QA/Cold_Chain_QA_Test.docx](QA/Cold_Chain_QA_Test.docx).
-Sau khi khởi động server, có thể kiểm tra nhanh:
+## Arduino và telemetry
 
-```powershell
-Invoke-RestMethod http://localhost:3000/api/health
+Thiết lập `ARDUINO_INGEST_TOKEN` bằng secret ngẫu nhiên. Đặt `ARDUINO_DEVICE_TOKEN` nếu muốn dùng một mã thiết bị cố định. Có thể đặt một trong `ARDUINO_WAREHOUSE_ID` hoặc `ARDUINO_VEHICLE_ID` để gán thiết bị khi đăng ký tự động.
+
+Gửi JSON đến `POST /api/integrations/arduino/telemetry` với header `x-arduino-token`. Ví dụ payload
+
+```json
+{
+  "device_token": "ARDUINO-USB-01",
+  "temperature": 5.6,
+  "humidity": 65.2,
+  "battery_percent": 90,
+  "speed_kmh": 32
+}
 ```
 
-## Lưu ý phát triển
+Nhiệt độ và mã thiết bị là thông tin cần có, mã có thể lấy từ cấu hình. Độ ẩm thiếu được lưu là 0; pin và tốc độ có thể bỏ trống. Các giá trị pin và tốc độ chỉ nên gửi khi thiết bị đo được.
 
-- Backend đang phục vụ frontend static bằng Express nên không cần chạy frontend dev server riêng.
-- Database sử dụng PostgreSQL, không phải SQLite.
-- Schema hiện dùng ID do ứng dụng tự sinh bằng `MAX(id) + 1`; khi kiểm thử đồng thời cần chú ý nguy cơ trùng ID.
-- Một số thông tin hiển thị trên UI như RSSI, pin, tuyến đường hoặc dữ liệu chart có thể là dữ liệu mô phỏng phục vụ demo.
-- Không dùng tài khoản và JWT secret mặc định trong môi trường production.
+Với Arduino USB, chạy cầu nối trên máy đang cắm board. Arduino xuất một object JSON trên mỗi dòng Serial. Đóng Serial Monitor để giải phóng cổng COM rồi chạy
 
-## License
+```powershell
+.\Backend\scripts\arduino-serial-bridge.ps1 -PortName COM5 -BaudRate 9600 -TemperatureOffset 0 -ApiUrl "https://your-service.onrender.com/api/integrations/arduino/telemetry"
+```
 
-Dự án phục vụ mục đích học tập, minh họa và phát triển nội bộ. Chưa khai báo license phát hành công khai.
+Thay cổng, baud rate và host theo môi trường. Script hỏi token nếu chưa có trong biến môi trường. Mặc định script dùng offset −20°C; ví dụ trên đặt 0 để giữ nguyên số đo. Chỉ dùng offset khác 0 khi đã hiệu chuẩn cảm biến.
+
+## Mô phỏng dữ liệu
+
+Để demo, bật trên backend
+
+```text
+TELEMETRY_SIMULATOR_ENABLED=true
+TELEMETRY_SIMULATOR_DEVICE_LIMIT=40
+TELEMETRY_SIMULATOR_INTERVAL_MS=1000
+```
+
+Simulator chọn tối đa 40 thiết bị ACTIVE không phải Arduino và ghi vòng vào `telemetry_simulation`. Dữ liệu có nhãn mô phỏng và tách khỏi `data` của cảm biến. Tắt bằng `TELEMETRY_SIMULATOR_ENABLED=false`. Tần suất cao tạo tải cho database; cân nhắc tài nguyên Neon khi triển khai.
+
+## Deploy trên Render
+
+1. Tạo Web Service từ repository, chọn thư mục gốc repository để có cả `Backend` và `Frontend`.
+2. Đặt Build Command là `npm ci --prefix Backend` và Start Command là `npm start --prefix Backend`.
+3. Trong Environment, đặt `DATABASE_URL`, `JWT_SECRET` và các biến tích hợp cần dùng. Render cấp `PORT` cho dịch vụ.
+4. Chuẩn bị schema trên database đích theo mục khởi tạo hoặc nâng cấp. Backend không tự chạy migration khi khởi động.
+5. Deploy, mở URL dịch vụ và kiểm tra `/api/health`, đăng nhập, quyền truy cập và log đồng bộ. Nếu bật simulator, xác nhận giao diện phân biệt dữ liệu mô phỏng.
+
+## Kiểm tra và tài liệu
+
+- Kiểm tra kết nối Neon chỉ đọc từ thư mục gốc bằng `node Backend/scripts/check-neon-connection.js`.
+- [Tài liệu QA](QA/Cold_Chain_QA_Test.docx) và các script trong `QA/`.
+- [Bộ biểu đồ kiến trúc](BA/ColdChain_Package/architecture/README.md) gồm ảnh PNG, SVG và mã PlantUML.
+- [Tài liệu BA](BA/BA_Cold_Chain_Telemetry_System.docx).
+
+## Giấy phép
+
+Dự án phục vụ học tập và phát triển nội bộ. Chưa khai báo giấy phép phát hành công khai.

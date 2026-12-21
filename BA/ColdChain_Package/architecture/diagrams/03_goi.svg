@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920">
+<rect width="100%" height="100%" fill="#F5F8FC"/>
+<text x="35" y="52" font-family="Segoe UI,Arial,sans-serif" font-size="29" font-weight="700" fill="#20324B">03  Biểu đồ gói</text>
+<text x="35" y="80" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Ánh xạ các thư mục mã nguồn và phụ thuộc chính</text>
+<rect x="35" y="115" width="390" height="660" rx="10" fill="#E8F1FB" stroke="#A8BDD1" stroke-width="2"/>
+<text x="53" y="152" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#215B98">Frontend</text>
+<rect x="495" y="115" width="600" height="660" rx="10" fill="#E8F1FB" stroke="#A8BDD1" stroke-width="2"/>
+<text x="513" y="152" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#215B98">Backend</text>
+<rect x="55" y="185" width="350" height="71" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="68" y="214" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">pages / HTML</text>
+<text x="68" y="240" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">login, dashboard, pages/*</text>
+<rect x="55" y="365" width="350" height="96" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="68" y="394" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">js</text>
+<text x="68" y="420" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">api.js, auth.js, i18n.js</text>
+<text x="68" y="445" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Trang xe, kho, lô, cảnh báo</text>
+<rect x="55" y="555" width="350" height="71" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="68" y="584" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">css / assets</text>
+<text x="68" y="610" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Kiểu hiển thị và tài nguyên</text>
+<rect x="520" y="185" width="265" height="71" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="533" y="214" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">app.js</text>
+<text x="533" y="240" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Khởi động Express</text>
+<rect x="810" y="185" width="260" height="71" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="823" y="214" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">routes</text>
+<text x="823" y="240" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">*.routes.js</text>
+<rect x="520" y="365" width="265" height="96" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="533" y="394" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">controllers</text>
+<text x="533" y="420" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">*.controller.js</text>
+<text x="533" y="445" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Auth, vận hành, lô</text>
+<rect x="810" y="365" width="260" height="96" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="823" y="394" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">services</text>
+<text x="823" y="420" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">agri-audit-poller.js</text>
+<text x="823" y="445" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">telemetry-simulator.js</text>
+<rect x="665" y="565" width="265" height="71" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="678" y="594" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">db.js</text>
+<text x="678" y="620" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">pg Pool / dotenv</text>
+<rect x="1150" y="365" width="255" height="71" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="1163" y="394" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">migrations</text>
+<text x="1163" y="420" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">SQL thay đổi schema</text>
+<rect x="1150" y="565" width="255" height="71" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="1163" y="594" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">schema.sql</text>
+<text x="1163" y="620" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Schema nền</text>
+<polyline points="230,285 230,365" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="230.0,365.0 224.0,354.6 236.0,354.6" fill="#71869C"/>
+<polyline points="125,285 125,555" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="125.0,555.0 119.0,544.6 131.0,544.6" fill="#71869C"/>
+<polyline points="405,415 460,415 460,225 520,225" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="520.0,225.0 509.6,231.0 509.6,219.0" fill="#71869C"/>
+<polyline points="785,225 810,225" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="810.0,225.0 799.6,231.0 799.6,219.0" fill="#71869C"/>
+<polyline points="940,280 940,315 650,315 650,365" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="650.0,365.0 644.0,354.6 656.0,354.6" fill="#71869C"/>
+<polyline points="650,470 650,535 750,535 750,565" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="750.0,565.0 744.0,554.6 756.0,554.6" fill="#71869C"/>
+<polyline points="940,470 940,535 850,535 850,565" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="850.0,565.0 844.0,554.6 856.0,554.6" fill="#71869C"/>
+<polyline points="785,250 800,250 800,340 940,340 940,365" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="940.0,365.0 934.0,354.6 946.0,354.6" fill="#71869C"/>
+<polyline points="1275,465 1275,565" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polygon points="1275.0,565.0 1269.0,554.6 1281.0,554.6" fill="#71869C"/>
+<rect x="426" y="388" width="42.5" height="21" rx="3" fill="#F5F8FC" stroke="#F5F8FC" stroke-width="2"/>
+<text x="430" y="404" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#53677D">REST</text>
+<text x="35" y="841" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Mũi tên biểu thị phụ thuộc chính. migrations và schema.sql là tài nguyên SQL phục vụ thiết lập CSDL.</text>
+</svg>

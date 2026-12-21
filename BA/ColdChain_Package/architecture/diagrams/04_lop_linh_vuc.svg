@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1510" height="1000" viewBox="0 0 1510 1000">
+<rect width="100%" height="100%" fill="#F5F8FC"/>
+<text x="35" y="52" font-family="Segoe UI,Arial,sans-serif" font-size="29" font-weight="700" fill="#20324B">04  Biểu đồ lớp lĩnh vực</text>
+<text x="35" y="80" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Mô hình khái niệm của nghiệp vụ Cold Chain</text>
+<rect x="45" y="130" width="395" height="108" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="57" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">Tài khoản</text>
+<text x="57" y="177" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#147D76">khái niệm</text>
+<polyline points="45,185 440,185" fill="none" stroke="#B8C9DB" stroke-width="2" stroke-linejoin="round"/>
+<text x="57" y="206" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">Vai trò</text>
+<text x="57" y="229" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">Trạng thái</text>
+<rect x="555" y="130" width="395" height="108" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="567" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">Kho lạnh</text>
+<text x="567" y="177" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#147D76">khái niệm</text>
+<polyline points="555,185 950,185" fill="none" stroke="#B8C9DB" stroke-width="2" stroke-linejoin="round"/>
+<text x="567" y="206" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">Tên, vị trí</text>
+<text x="567" y="229" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">Trạng thái</text>
+<rect x="1065" y="130" width="395" height="108" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="1077" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">Xe vận chuyển</text>
+<text x="1077" y="177" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#147D76">khái niệm</text>
+<polyline points="1065,185 1460,185" fill="none" stroke="#B8C9DB" stroke-width="2" stroke-linejoin="round"/>
+<text x="1077" y="206" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">Biển số</text>
+<text x="1077" y="229" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">Trạng thái</text>
+<rect x="555" y="380" width="395" height="108" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="567" y="408" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">Thiết bị</text>
+<text x="567" y="427" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#147D76">khái niệm</text>
+<polyline points="555,435 950,435" fill="none" stroke="#B8C9DB" stroke-width="2" stroke-linejoin="round"/>
+<text x="567" y="456" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">Mã thiết bị</text>
+<text x="567" y="479" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">Trạng thái kết nối</text>
+<rect x="45" y="630" width="395" height="108" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="57" y="658" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">Số đo</text>
+<text x="57" y="677" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#147D76">khái niệm</text>
+<polyline points="45,685 440,685" fill="none" stroke="#B8C9DB" stroke-width="2" stroke-linejoin="round"/>
+<text x="57" y="706" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">Nhiệt độ, độ ẩm</text>
+<text x="57" y="729" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">Pin, tốc độ, thời gian</text>
+<rect x="1065" y="630" width="395" height="108" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="1077" y="658" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">Cảnh báo</text>
+<text x="1077" y="677" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#147D76">khái niệm</text>
+<polyline points="1065,685 1460,685" fill="none" stroke="#B8C9DB" stroke-width="2" stroke-linejoin="round"/>
+<text x="1077" y="706" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">Loại, nội dung</text>
+<text x="1077" y="729" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">Trạng thái xử lý</text>
+<rect x="45" y="830" width="395" height="108" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="57" y="858" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">Lô nông sản</text>
+<text x="57" y="877" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#147D76">khái niệm</text>
+<polyline points="45,885 440,885" fill="none" stroke="#B8C9DB" stroke-width="2" stroke-linejoin="round"/>
+<text x="57" y="906" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">Sản phẩm, nguồn gốc</text>
+<text x="57" y="929" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">Số lượng, đơn vị</text>
+<rect x="555" y="760" width="395" height="108" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="567" y="788" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">Điều phối lô</text>
+<text x="567" y="807" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#147D76">khái niệm</text>
+<polyline points="555,815 950,815" fill="none" stroke="#B8C9DB" stroke-width="2" stroke-linejoin="round"/>
+<text x="567" y="836" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">Kho, xe, đích đến</text>
+<text x="567" y="859" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">Kết quả kiểm định</text>
+<rect x="1065" y="830" width="395" height="108" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="1077" y="858" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">Sự kiện lô</text>
+<text x="1077" y="877" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#147D76">khái niệm</text>
+<polyline points="1065,885 1460,885" fill="none" stroke="#B8C9DB" stroke-width="2" stroke-linejoin="round"/>
+<text x="1077" y="906" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">Loại sự kiện</text>
+<text x="1077" y="929" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">Thời điểm</text>
+<polyline points="950,205 1065,205" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="752,227 752,380" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1260,227 1260,310 875,310 875,380" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="555,445 485,445 485,685 440,685" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="950,445 1015,445 1015,685 1065,685" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="440,880 555,880" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="950,880 1065,880" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="555,795 510,795 510,285 650,285 650,227" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="950,785 1000,785 1000,345 1320,345 1320,227" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<rect x="961" y="178" width="65.5" height="21" rx="3" fill="#F5F8FC" stroke="#F5F8FC" stroke-width="2"/>
+<text x="965" y="194" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#53677D">1 : nhiều</text>
+<rect x="755" y="283" width="45.0" height="21" rx="3" fill="#F5F8FC" stroke="#F5F8FC" stroke-width="2"/>
+<text x="759" y="299" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#53677D">bố trí</text>
+<rect x="1096" y="283" width="53.0" height="21" rx="3" fill="#F5F8FC" stroke="#F5F8FC" stroke-width="2"/>
+<text x="1100" y="299" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#53677D">gắn xe</text>
+<rect x="451" y="523" width="66.5" height="21" rx="3" fill="#F5F8FC" stroke="#F5F8FC" stroke-width="2"/>
+<text x="455" y="539" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#53677D">ghi nhận</text>
+<rect x="961" y="523" width="69.0" height="21" rx="3" fill="#F5F8FC" stroke="#F5F8FC" stroke-width="2"/>
+<text x="965" y="539" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#53677D">phát sinh</text>
+<rect x="444" y="853" width="38.0" height="21" rx="3" fill="#F5F8FC" stroke="#F5F8FC" stroke-width="2"/>
+<text x="448" y="869" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#53677D">1 : 1</text>
+<rect x="951" y="853" width="65.5" height="21" rx="3" fill="#F5F8FC" stroke="#F5F8FC" stroke-width="2"/>
+<text x="955" y="869" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#53677D">1 : nhiều</text>
+<text x="45" y="982" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">Tài khoản thực hiện thao tác theo vai trò. Lô được đồng bộ từ Agri Audit; thông tin nông dân có thể đến từ hệ thống ngoài.</text>
+</svg>

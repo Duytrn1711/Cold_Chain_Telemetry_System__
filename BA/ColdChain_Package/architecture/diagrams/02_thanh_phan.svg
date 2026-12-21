@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1510" height="1000" viewBox="0 0 1510 1000">
+<rect width="100%" height="100%" fill="#F5F8FC"/>
+<text x="35" y="52" font-family="Segoe UI,Arial,sans-serif" font-size="29" font-weight="700" fill="#20324B">02  Biểu đồ thành phần</text>
+<text x="35" y="80" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Phân tách giao diện, API, tác vụ nền và lưu trữ</text>
+<rect x="35" y="112" width="355" height="730" rx="10" fill="#E8F1FB" stroke="#A8BDD1" stroke-width="2"/>
+<text x="51" y="152" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#215B98">Frontend</text>
+<rect x="440" y="112" width="640" height="730" rx="10" fill="#E8F1FB" stroke="#A8BDD1" stroke-width="2"/>
+<text x="457" y="152" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#215B98">Backend Express</text>
+<rect x="55" y="190" width="315" height="96" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="68" y="219" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">Giao diện web</text>
+<text x="68" y="245" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Trang quản lý / theo dõi</text>
+<text x="68" y="270" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">i18n, biểu đồ, thông báo</text>
+<rect x="55" y="420" width="315" height="96" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="68" y="449" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">API client</text>
+<text x="68" y="475" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">api.js</text>
+<text x="68" y="500" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">JWT và HTTP requests</text>
+<rect x="460" y="190" width="285" height="96" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="473" y="219" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">Routes</text>
+<text x="473" y="245" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">auth, warehouse, vehicle</text>
+<text x="473" y="270" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">device, data, alert, agri</text>
+<rect x="775" y="190" width="285" height="96" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="788" y="219" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">Auth middleware</text>
+<text x="788" y="245" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Xác minh JWT</text>
+<text x="788" y="270" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Kiểm tra vai trò</text>
+<rect x="460" y="410" width="600" height="96" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="473" y="439" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">Controllers</text>
+<text x="473" y="465" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Xử lý tài khoản, kho, xe, thiết bị</text>
+<text x="473" y="490" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Telemetry, cảnh báo, lô và theo dõi</text>
+<rect x="460" y="650" width="285" height="96" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="473" y="679" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">Dịch vụ nền</text>
+<text x="473" y="705" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Agri Audit poller</text>
+<text x="473" y="730" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Telemetry simulator</text>
+<rect x="775" y="650" width="285" height="96" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="788" y="679" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">Kết nối DB</text>
+<text x="788" y="705" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">db.js / pg Pool</text>
+<text x="788" y="730" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Truy vấn PostgreSQL</text>
+<rect x="1130" y="195" width="340" height="116" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="1143" y="224" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">Agri Audit API</text>
+<text x="1143" y="244" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#147D76">«external»</text>
+<text x="1143" y="270" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Login auditor</text>
+<text x="1143" y="295" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">GET /batches</text>
+<rect x="1130" y="445" width="340" height="116" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="1143" y="474" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">PostgreSQL</text>
+<text x="1143" y="494" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#147D76">«database»</text>
+<text x="1143" y="520" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Neon / local</text>
+<text x="1143" y="545" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Bảng và lịch sử</text>
+<rect x="1130" y="690" width="340" height="116" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="1143" y="719" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">Arduino bridge</text>
+<text x="1143" y="739" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#147D76">«external»</text>
+<text x="1143" y="765" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">POST telemetry</text>
+<text x="1143" y="790" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Token tích hợp</text>
+<polyline points="210,320 210,420" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="210.0,420.0 204.0,409.6 216.0,409.6" fill="#71869C"/>
+<polyline points="370,470 415,470 415,240 460,240" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="460.0,240.0 449.6,246.0 449.6,234.0" fill="#71869C"/>
+<polyline points="745,240 775,240" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="775.0,240.0 764.6,246.0 764.6,234.0" fill="#71869C"/>
+<polyline points="600,295 600,410" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="600.0,410.0 594.0,399.6 606.0,399.6" fill="#71869C"/>
+<polyline points="920,295 920,410" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="920.0,410.0 914.0,399.6 926.0,399.6" fill="#71869C"/>
+<polyline points="920,550 920,650" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="920.0,650.0 914.0,639.6 926.0,639.6" fill="#71869C"/>
+<polyline points="745,704 775,704" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="775.0,704.0 764.6,710.0 764.6,698.0" fill="#71869C"/>
+<polyline points="1060,700 1100,700 1100,500 1130,500" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1130.0,500.0 1119.6,506.0 1119.6,494.0" fill="#71869C"/>
+<polyline points="600,650 600,590 1100,590 1100,250 1130,250" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1130.0,250.0 1119.6,256.0 1119.6,244.0" fill="#71869C"/>
+<polyline points="1130,743 1108,743 1108,490 1060,490" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1060.0,490.0 1070.4,484.0 1070.4,496.0" fill="#71869C"/>
+<rect x="370" y="442" width="45.0078125" height="21" rx="3" fill="#F5F8FC" stroke="#F5F8FC" stroke-width="2"/>
+<text x="374" y="458" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#53677D">HTTP</text>
+<rect x="769" y="308" width="50.5" height="21" rx="3" fill="#F5F8FC" stroke="#F5F8FC" stroke-width="2"/>
+<text x="773" y="324" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#53677D">quyền</text>
+<rect x="1060" y="511" width="36.5" height="21" rx="3" fill="#F5F8FC" stroke="#F5F8FC" stroke-width="2"/>
+<text x="1064" y="527" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#53677D">SQL</text>
+<text x="35" y="917" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Controller và dịch vụ sử dụng pg Pool. Poller đọc API Agri Audit theo chu kỳ; simulator ghi dữ liệu có nhãn mô phỏng.</text>
+</svg>

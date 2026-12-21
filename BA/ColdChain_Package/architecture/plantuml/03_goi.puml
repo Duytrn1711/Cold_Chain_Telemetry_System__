@@ -1,0 +1,34 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F5F8FC
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam classBackgroundColor white
+skinparam classBorderColor #215B98
+skinparam componentBackgroundColor white
+title Biểu đồ gói Cold Chain
+package "Frontend" {
+  package "HTML / pages" as html
+  package "js" as js
+  package "css / assets" as css
+}
+package "Backend" {
+  artifact "app.js" as app
+  package "routes" as routes {}
+  package "controllers" as controllers {}
+  package "services" as services {}
+  artifact "db.js" as db
+  package "migrations" as migrations {}
+  artifact "schema.sql" as schema
+}
+html ..> js
+html ..> css
+js ..> app : REST
+app ..> routes
+app ..> services
+routes ..> controllers
+controllers ..> db
+services ..> db
+migrations ..> schema : bổ sung schema
+@enduml

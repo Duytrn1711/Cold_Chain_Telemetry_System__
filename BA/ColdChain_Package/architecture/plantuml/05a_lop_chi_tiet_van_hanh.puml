@@ -1,0 +1,72 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F5F8FC
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam classBackgroundColor white
+skinparam classBorderColor #215B98
+skinparam componentBackgroundColor white
+title Lớp chi tiết vận hành
+hide methods
+skinparam classAttributeIconSize 0
+class "users" as User <<bảng>> {
+  id: bigint PK
+  username, email
+  password: hash
+  full_name, role, status
+  reviewed_by: bigint?
+  created_at, reviewed_at
+}
+class "warehouse" as Warehouse <<bảng>> {
+  id: bigint PK
+  warehouse_name: varchar
+  latitude, longitude: numeric?
+  status: varchar
+  created_at: timestamp
+}
+class "delivery_vehicle" as Vehicle <<bảng>> {
+  id: bigint PK
+  license_plate: varchar
+  warehouse_id: bigint FK
+  status: varchar
+  created_at: timestamp
+}
+class "device" as Device <<bảng>> {
+  id: bigint PK
+  device_token: varchar
+  warehouse_id: bigint? FK
+  vehicle_id: bigint? FK
+  status, created_at
+}
+class "data" as Reading <<bảng>> {
+  id: bigint PK
+  device_id: bigint FK
+  temperature, humidity
+  battery_percent, speed_kmh
+  created_at: timestamp
+}
+class "telemetry_simulation" as Simulation <<bảng>> {
+  device_id: bigint PK, FK
+  slot: smallint PK
+  temperature, humidity
+  battery_percent, speed_kmh
+  created_at: timestamptz
+}
+class "alert" as Alert <<bảng>> {
+  id: bigint PK
+  device_id: bigint FK
+  alert_type, alert_content
+  status, acknowledged_by?
+  acknowledged_at, resolved_at
+  created_at: timestamp
+}
+
+Warehouse "1" -- "0..*" Vehicle : warehouse_id
+Warehouse "0..1" -- "0..*" Device : warehouse_id
+Vehicle "0..1" -- "0..*" Device : vehicle_id
+Device "1" -- "0..*" Reading : device_id
+Device "1" -- "0..*" Simulation : device_id
+Device "1" -- "0..*" Alert : device_id
+User "0..1" -- "0..*" User : reviewed_by
+@enduml

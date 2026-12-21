@@ -1,0 +1,68 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #F5F8FC
+skinparam defaultFontName Segoe UI
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam classBackgroundColor white
+skinparam classBorderColor #215B98
+skinparam componentBackgroundColor white
+title Lớp chi tiết lô hàng
+hide methods
+skinparam classAttributeIconSize 0
+class "agri_batches" as Batch <<bảng>> {
+  id: bigint PK
+  product_name, product_type
+  origin: varchar
+  note: text?
+  farmer_id: integer?
+  producer_name: varchar?
+  quantity: numeric, unit
+  production_date, expiry_date
+}
+class "cold_chain_batch_operations" as Operation <<bảng>> {
+  batch_id: bigint PK, FK
+  external_batch_code: unique
+  producer_phone, producer_email
+  pickup_latitude, pickup_longitude
+  consumption_point_name
+  consumption_address
+  consumption_latitude, consumption_longitude
+  inspection_decision, decision_reason
+  logistics_status
+  warehouse_id: bigint? FK
+  vehicle_id: bigint? FK
+  source_payload: jsonb
+  created_at, updated_at
+  decided_at, completed_at
+}
+class "agri_batch_events" as Event <<bảng>> {
+  id: bigint PK
+  external_event_id: unique
+  external_batch_code: FK
+  event_type: varchar
+  payload: jsonb
+  received_at: timestamptz
+}
+class "warehouse" as Warehouse <<bảng>> {
+  id: bigint PK
+  warehouse_name: varchar
+  latitude, longitude: numeric?
+  status: varchar
+  created_at: timestamp
+}
+class "delivery_vehicle" as Vehicle <<bảng>> {
+  id: bigint PK
+  license_plate: varchar
+  warehouse_id: bigint FK
+  status: varchar
+  created_at: timestamp
+}
+
+Batch "1" -- "1" Operation : batch_id
+Operation "1" -- "0..*" Event : external_batch_code
+Warehouse "0..1" -- "0..*" Operation : warehouse_id
+Vehicle "0..1" -- "0..*" Operation : vehicle_id
+
+Warehouse "1" -- "0..*" Vehicle : warehouse_id
+@enduml

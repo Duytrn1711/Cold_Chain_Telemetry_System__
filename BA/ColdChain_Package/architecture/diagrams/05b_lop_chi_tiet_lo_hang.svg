@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1510" height="1010" viewBox="0 0 1510 1010">
+<rect width="100%" height="100%" fill="#F5F8FC"/>
+<text x="35" y="52" font-family="Segoe UI,Arial,sans-serif" font-size="29" font-weight="700" fill="#20324B">05b  Lớp chi tiết · Lô hàng</text>
+<text x="35" y="80" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Tách thông tin nông sản, điều phối và sự kiện</text>
+<rect x="45" y="130" width="405" height="246" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="57" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">agri_batches</text>
+<text x="57" y="177" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#147D76">«bảng»</text>
+<polyline points="45,185 450,185" fill="none" stroke="#B8C9DB" stroke-width="2" stroke-linejoin="round"/>
+<text x="57" y="206" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">id: bigint PK</text>
+<text x="57" y="229" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">product_name, product_type</text>
+<text x="57" y="252" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">origin: varchar</text>
+<text x="57" y="275" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">note: text?</text>
+<text x="57" y="298" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">farmer_id: integer?</text>
+<text x="57" y="321" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">producer_name: varchar?</text>
+<text x="57" y="344" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">quantity: numeric, unit</text>
+<text x="57" y="367" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">production_date, expiry_date</text>
+<rect x="555" y="130" width="430" height="384" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="567" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">cold_chain_batch_operations</text>
+<text x="567" y="177" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#147D76">«bảng»</text>
+<polyline points="555,185 985,185" fill="none" stroke="#B8C9DB" stroke-width="2" stroke-linejoin="round"/>
+<text x="567" y="206" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">batch_id: bigint PK, FK</text>
+<text x="567" y="229" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">external_batch_code: unique</text>
+<text x="567" y="252" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">producer_phone, producer_email</text>
+<text x="567" y="275" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">pickup_latitude, pickup_longitude</text>
+<text x="567" y="298" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">consumption_point_name</text>
+<text x="567" y="321" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">consumption_address</text>
+<text x="567" y="344" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">consumption_latitude, consumption_longitude</text>
+<text x="567" y="367" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">inspection_decision, decision_reason</text>
+<text x="567" y="390" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">logistics_status</text>
+<text x="567" y="413" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">warehouse_id: bigint? FK</text>
+<text x="567" y="436" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">vehicle_id: bigint? FK</text>
+<text x="567" y="459" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">source_payload: jsonb</text>
+<text x="567" y="482" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">created_at, updated_at</text>
+<text x="567" y="505" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">decided_at, completed_at</text>
+<rect x="1080" y="130" width="385" height="200" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="1092" y="158" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">agri_batch_events</text>
+<text x="1092" y="177" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#147D76">«bảng»</text>
+<polyline points="1080,185 1465,185" fill="none" stroke="#B8C9DB" stroke-width="2" stroke-linejoin="round"/>
+<text x="1092" y="206" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">id: bigint PK</text>
+<text x="1092" y="229" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">external_event_id: unique</text>
+<text x="1092" y="252" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">external_batch_code: FK</text>
+<text x="1092" y="275" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">event_type: varchar</text>
+<text x="1092" y="298" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">payload: jsonb</text>
+<text x="1092" y="321" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">received_at: timestamptz</text>
+<rect x="555" y="660" width="430" height="177" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="567" y="688" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">warehouse</text>
+<text x="567" y="707" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#147D76">«bảng, tham chiếu 05a»</text>
+<polyline points="555,715 985,715" fill="none" stroke="#B8C9DB" stroke-width="2" stroke-linejoin="round"/>
+<text x="567" y="736" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">id: bigint PK</text>
+<text x="567" y="759" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">warehouse_name: varchar</text>
+<text x="567" y="782" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">latitude, longitude: numeric?</text>
+<text x="567" y="805" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">status: varchar</text>
+<text x="567" y="828" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">created_at: timestamp</text>
+<rect x="1080" y="660" width="385" height="177" rx="10" fill="#FFFFFF" stroke="#215B98" stroke-width="2"/>
+<text x="1092" y="688" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#20324B">delivery_vehicle</text>
+<text x="1092" y="707" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#147D76">«bảng, tham chiếu 05a»</text>
+<polyline points="1080,715 1465,715" fill="none" stroke="#B8C9DB" stroke-width="2" stroke-linejoin="round"/>
+<text x="1092" y="736" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">id: bigint PK</text>
+<text x="1092" y="759" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">license_plate: varchar</text>
+<text x="1092" y="782" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">warehouse_id: bigint FK</text>
+<text x="1092" y="805" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">status: varchar</text>
+<text x="1092" y="828" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="400" fill="#53677D">created_at: timestamp</text>
+<polyline points="450,220 555,220" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="985,220 1080,220" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="725,514 725,660" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="925,514 925,575 1265,575 1265,660" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="985,750 1080,750" fill="none" stroke="#71869C" stroke-width="2" stroke-linejoin="round"/>
+<rect x="448" y="191" width="38.0" height="21" rx="3" fill="#F5F8FC" stroke="#F5F8FC" stroke-width="2"/>
+<text x="452" y="207" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#53677D">1 : 1</text>
+<rect x="981" y="191" width="50.0" height="21" rx="3" fill="#F5F8FC" stroke="#F5F8FC" stroke-width="2"/>
+<text x="985" y="207" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#53677D">1 : 0..*</text>
+<rect x="731" y="583" width="63.5" height="21" rx="3" fill="#F5F8FC" stroke="#F5F8FC" stroke-width="2"/>
+<text x="735" y="599" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#53677D">0..* : 0..1</text>
+<rect x="1086" y="548" width="63.5" height="21" rx="3" fill="#F5F8FC" stroke="#F5F8FC" stroke-width="2"/>
+<text x="1090" y="564" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#53677D">0..* : 0..1</text>
+<rect x="983" y="722" width="50.0" height="21" rx="3" fill="#F5F8FC" stroke="#F5F8FC" stroke-width="2"/>
+<text x="987" y="738" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="400" fill="#53677D">1 : 0..*</text>
+<text x="45" y="972" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#53677D">Sự kiện liên kết qua external_batch_code. Thông tin xe và kho dùng chung với mô hình 05a.</text>
+</svg>
