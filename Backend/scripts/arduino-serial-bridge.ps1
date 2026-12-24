@@ -52,6 +52,8 @@ try {
             if (-not $temperatureProperty) { $temperatureProperty = $packet.PSObject.Properties['temp'] }
             if (-not $temperatureProperty) { throw 'Missing temperature.' }
 
+            $stage = 'VALUE'
+            if ($null -eq $temperatureProperty.Value) { throw 'Missing numeric temperature.' }
             $rawTemperature = [double]$temperatureProperty.Value
             $temperature = [Math]::Round($rawTemperature + $TemperatureOffset, 2)
             if ($temperature -lt -100 -or $temperature -gt 100) { throw 'Corrected temperature is outside the accepted -100..100°C range.' }
@@ -74,6 +76,8 @@ try {
         } catch {
             if ($stage -eq 'JSON') {
                 Write-Warning 'Invalid serial packet. Send one JSON object per line with a numeric temperature or temp field; check baud rate.'
+            } elseif ($stage -eq 'VALUE') {
+                Write-Warning 'Invalid temperature value. Check the sensor reading and calibration; the corrected value must be between -100 and 100 C.'
             } else {
                 $status = $null
                 if ($_.Exception.Response) {
