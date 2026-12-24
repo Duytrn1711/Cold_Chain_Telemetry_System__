@@ -44,6 +44,7 @@ try {
         }
         if ([string]::IsNullOrWhiteSpace($line)) { continue }
 
+        $stage = 'JSON'
         try {
             $packet = $line | ConvertFrom-Json
             if ($packet -isnot [pscustomobject]) { throw 'Expected a JSON object.' }
@@ -63,6 +64,7 @@ try {
             if ($speedProperty -and $null -ne $speedProperty.Value) { $body.speed_kmh = [double]$speedProperty.Value }
             if (-not [string]::IsNullOrWhiteSpace($DeviceToken)) { $body.device_token = $DeviceToken }
 
+            $stage = 'HTTP'
             $response = Invoke-RestMethod -Uri $ApiUrl -Method Post -Headers @{ 'x-arduino-token' = $apiToken } `
                 -ContentType 'application/json' -Body ($body | ConvertTo-Json -Compress) -TimeoutSec 10
             if (-not $response.success) { throw 'Cold Chain did not accept the telemetry packet.' }
@@ -70,7 +72,19 @@ try {
             $speedText = if ($null -ne $body.speed_kmh) { "{0} km/h" -f $body.speed_kmh } else { "speed unavailable" }
             Write-Host ("Stored telemetry: {0} °C (raw {1} °C, offset {2} °C), {3}% RH, {4}, {5}" -f $temperature, $rawTemperature, $TemperatureOffset, $humidity, $batteryText, $speedText)
         } catch {
-            Write-Warning 'Skipped one serial line or failed to submit one packet. Check the Arduino JSON output and Cold Chain API settings.'
+            if ($stage -eq 'JSON') {
+                Write-Warning 'Invalid serial packet. Send one JSON object per line with a numeric temperature or temp field; check baud rate.'
+            } else {
+                $status = $null
+                if ($_.Exception.Response) {
+                    try { $status = [int]$_.Exception.Response.StatusCode } catch { }
+                }
+                if ($null -ne $status) {
+                    Write-Warning ("Cold Chain rejected the packet (HTTP {0}). Check token, device configuration and backend logs." -f $status)
+                } else {
+                    Write-Warning 'Could not submit telemetry. Check API URL, network, Render service and backend logs.'
+                }
+            }
         }
     }
 } finally {
