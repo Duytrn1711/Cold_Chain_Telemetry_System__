@@ -303,10 +303,19 @@ exports.createData = async (req, res) => {
 // Nếu >= 98% -> 'COMPLIANT', ngược lại < 98% -> 'REVIEW REQUIRED'
 exports.getReportsData = async (req, res) => {
     try {
-        const { period } = req.query;
+        const { period, start, end } = req.query;
+        const validDate = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+            !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+        if ((start !== undefined || end !== undefined) &&
+            (!validDate(start) || !validDate(end) || start > end)) {
+            return res.status(400).json({ success: false, data: null, message: "Khoảng ngày báo cáo không hợp lệ" });
+        }
 
         let dateFilter = "";
-        if (period === "today") {
+        const dateParams = start !== undefined ? [start, end] : [];
+        if (dateParams.length) {
+            dateFilter = " AND dt.created_at >= $1::date AND dt.created_at < ($2::date + INTERVAL '1 day')";
+        } else if (period === "today") {
             dateFilter = " AND dt.created_at >= CURRENT_DATE";
         } else if (period === "week") {
             dateFilter = " AND dt.created_at >= (CURRENT_TIMESTAMP - INTERVAL '7 days')";
@@ -355,8 +364,8 @@ exports.getReportsData = async (req, res) => {
         `;
 
         const [warehouseRes, vehicleRes] = await Promise.all([
-            pool.query(warehouseQuery),
-            pool.query(vehicleQuery)
+            pool.query(warehouseQuery, dateParams),
+            pool.query(vehicleQuery, dateParams)
         ]);
 
         // Định dạng dữ liệu từng kho

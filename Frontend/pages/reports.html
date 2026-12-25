@@ -384,6 +384,39 @@
         </div>
     </div>
 
+    <dialog id="generate-report-modal" style="border:1px solid #cbd5e1;border-radius:14px;width:min(440px,92vw);padding:24px;color:#0f172a">
+        <form id="generate-report-form">
+            <h2 id="report-dialog-title" style="margin:0 0 12px">Tạo báo cáo mới</h2>
+            <div style="display:grid;gap:14px">
+                <label><span id="report-type-label">Phạm vi</span>
+                    <select id="rep-type-select" class="form-control" style="width:100%;padding:9px">
+                        <option value="all">Tất cả kho và xe</option>
+                        <option value="warehouse">Kho lạnh</option>
+                        <option value="vehicle">Xe vận chuyển</option>
+                    </select>
+                </label>
+                <label><span id="report-start-label">Ngày bắt đầu</span>
+                    <input id="rep-start-date" type="date" required style="display:block;width:100%;padding:9px">
+                </label>
+                <label><span id="report-end-label">Ngày kết thúc</span>
+                    <input id="rep-end-date" type="date" required style="display:block;width:100%;padding:9px">
+                </label>
+                <label><span id="report-format-label">Định dạng</span>
+                    <select id="rep-export-format" style="width:100%;padding:9px">
+                        <option value="csv">CSV (Excel)</option>
+                        <option value="html">HTML</option>
+                        <option value="pdf">PDF</option>
+                    </select>
+                </label>
+                <p id="report-dialog-message" role="status" style="margin:0;color:#b91c1c"></p>
+                <div style="display:flex;justify-content:flex-end;gap:10px">
+                    <button type="button" class="btn btn-secondary" id="report-cancel">Hủy</button>
+                    <button type="submit" class="btn btn-primary" id="report-submit">Tạo báo cáo</button>
+                </div>
+            </div>
+        </form>
+    </dialog>
+
     <!-- Scripts -->
     <script src="../js/i18n.js"></script>
     <script src="../js/api.js"></script>

@@ -10,6 +10,8 @@ let rootCausePieChart = null;
 
 document.addEventListener("DOMContentLoaded", async () => {
     initReportDates();
+    document.getElementById("generate-report-form")?.addEventListener("submit", handleGenerateReportSubmit);
+    document.getElementById("report-cancel")?.addEventListener("click", closeGenerateReportModal);
     await loadReportsData();
     initReportCharts();
 });
@@ -225,28 +227,128 @@ function downloadReportDoc(docName, format) {
  */
 function openGenerateReportModal() {
     const modal = document.getElementById("generate-report-modal");
-    if (modal) modal.classList.add("show");
+    if (!modal) return;
+    const vi = window.getUiLanguage?.() !== "en";
+    const labels = {
+        "report-dialog-title": ["Tạo báo cáo mới", "Generate new report"],
+        "report-type-label": ["Phạm vi", "Scope"],
+        "report-start-label": ["Ngày bắt đầu", "Start date"],
+        "report-end-label": ["Ngày kết thúc", "End date"],
+        "report-format-label": ["Định dạng", "Format"],
+        "report-cancel": ["Hủy", "Cancel"],
+        "report-submit": ["Tạo báo cáo", "Generate report"]
+    };
+    Object.entries(labels).forEach(([id, values]) => {
+        document.getElementById(id).textContent = values[vi ? 0 : 1];
+    });
+    const options = document.getElementById("rep-type-select").options;
+    ["all", "warehouse", "vehicle"].forEach((value, index) => {
+        options[index].textContent = (vi
+            ? ["Tất cả kho và xe", "Kho lạnh", "Xe vận chuyển"]
+            : ["All warehouses and vehicles", "Warehouses", "Vehicles"])[index];
+    });
+    document.getElementById("report-dialog-message").textContent = "";
+    if (!modal.open) modal.showModal();
 }
 
 function closeGenerateReportModal() {
     const modal = document.getElementById("generate-report-modal");
-    if (modal) modal.classList.remove("show");
+    if (modal?.open) modal.close();
 }
 
-function handleGenerateReportSubmit(e) {
+function reportEscape(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[c]);
+}
+
+function reportCsvCell(value) {
+    if (typeof value === "number") return String(value);
+    let text = String(value ?? "");
+    // Prevent spreadsheet formulas in names and other text fields.
+    if (/^\s*[=+\-@]/.test(text)) text = "'" + text;
+    return '"' + text.replace(/"/g, '""') + '"';
+}
+
+function downloadReportFile(content, mime, filename) {
+    const url = URL.createObjectURL(new Blob([content], { type: mime }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function handleGenerateReportSubmit(e) {
     e.preventDefault();
     const type = document.getElementById("rep-type-select").value;
     const start = document.getElementById("rep-start-date").value;
     const end = document.getElementById("rep-end-date").value;
     const format = document.getElementById("rep-export-format").value;
-
-    closeGenerateReportModal();
-    showToast(`Compiling ${type} from ${start} to ${end}...`, "info");
-
-    setTimeout(() => {
-        downloadReportDoc(`${type}_${start}_${end}`, format);
-        showToast("✓ Custom cold chain report successfully generated & downloaded!", "success");
-    }, 800);
+    const message = document.getElementById("report-dialog-message");
+    const submit = document.getElementById("report-submit");
+    const vi = window.getUiLanguage?.() !== "en";
+    if (!start || !end || start > end) {
+        message.textContent = vi ? "Khoảng ngày không hợp lệ." : "Invalid date range.";
+        return;
+    }
+    // Open the print window during the user gesture to avoid popup blocking.
+    const printWindow = format === "pdf" ? window.open("", "_blank") : null;
+    if (format === "pdf" && !printWindow) {
+        message.textContent = vi ? "Hãy cho phép cửa sổ bật lên để lưu PDF." : "Allow popups to save as PDF.";
+        return;
+    }
+    submit.disabled = true;
+    message.textContent = vi ? "Đang lấy dữ liệu..." : "Loading data...";
+    try {
+        const response = await api.get("/data/reports", { start, end });
+        if (!response?.success || !response.data) throw new Error("Report data unavailable");
+        const rows = (response.data.facilityAuditList || []).filter(row =>
+            type === "all" || (type === "vehicle" ? row.isVehicle : !row.isVehicle));
+        if (!rows.some(row => row.readings > 0)) {
+            if (printWindow) printWindow.close();
+            message.textContent = vi ? "Không có số đo trong khoảng ngày đã chọn." : "No readings for the selected dates.";
+            return;
+        }
+        const headers = vi
+            ? ["Kho / xe", "Số thiết bị", "Số đo", "Tuân thủ (%)", "Min (°C)", "Max (°C)", "Vượt ngưỡng", "Trạng thái"]
+            : ["Warehouse / vehicle", "Sensors", "Readings", "Compliance (%)", "Min (°C)", "Max (°C)", "Excursions", "Status"];
+        const status = value => vi ? ({ COMPLIANT: "Tuân thủ", "REVIEW REQUIRED": "Cần xem xét", "NO DATA": "Chưa có dữ liệu" })[value] || value : value;
+        const data = rows.map(row => [row.name, row.sensors, row.readings, row.compliance,
+            row.minTemp, row.maxTemp, row.excursions, status(row.status)]);
+        const filename = "cold-chain-report_" + type + "_" + start + "_" + end;
+        if (format === "csv") {
+            const csv = [headers, ...data].map(row => row.map(reportCsvCell).join(",")).join("\r\n");
+            downloadReportFile("\uFEFF" + csv, "text/csv;charset=utf-8", filename + ".csv");
+        } else {
+            const title = vi ? "Báo cáo vận hành chuỗi lạnh" : "Cold Chain operational report";
+            const table = "<table><thead><tr>" + headers.map(h => "<th>" + reportEscape(h) + "</th>").join("") +
+                "</tr></thead><tbody>" + data.map(row => "<tr>" + row.map(v => "<td>" + reportEscape(v ?? "—") + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
+            const html = '<!doctype html><html><head><meta charset="utf-8"><title>' + reportEscape(title) +
+                '</title><style>body{font:14px Arial,sans-serif;color:#172b4d;margin:32px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #cbd5e1;padding:8px;text-align:left}th{background:#e2e8f0}@media print{body{margin:12px}thead{display:table-header-group}tr{break-inside:avoid}}</style></head><body><h1>' +
+                reportEscape(title) + "</h1><p>" + reportEscape(start + " – " + end) + "</p><p>" +
+                (vi ? "Ngưỡng nhiệt độ 2–8°C. Dữ liệu số đo cảm biến trong PostgreSQL." : "Temperature range 2–8°C. Sensor readings from PostgreSQL.") +
+                "</p>" + table + "</body></html>";
+            if (format === "pdf") {
+                printWindow.document.open();
+                printWindow.document.write(html);
+                printWindow.document.close();
+                printWindow.focus();
+                setTimeout(() => { if (!printWindow.closed) printWindow.print(); }, 250);
+            } else {
+                downloadReportFile(html, "text/html;charset=utf-8", filename + ".html");
+            }
+        }
+        closeGenerateReportModal();
+        showToast(vi ? "Đã tạo báo cáo." : "Report generated.", "success");
+    } catch (error) {
+        if (printWindow) printWindow.close();
+        message.textContent = vi ? "Không thể tạo báo cáo. Kiểm tra kết nối và đăng nhập." : "Could not generate report. Check your connection and login.";
+    } finally {
+        submit.disabled = false;
+    }
 }
 
 /**
